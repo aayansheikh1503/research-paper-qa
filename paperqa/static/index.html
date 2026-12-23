@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Paper Q&A</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;color:#1d1d1f;background:#fafafa}
+h1{font-size:1.5rem;margin-bottom:.2rem} .sub{color:#666;margin-top:0}
+form{display:flex;gap:.5rem;margin:1.2rem 0} input{flex:1;padding:.7rem;font-size:1rem;border:1px solid #ccc;border-radius:8px}
+select,button{padding:.6rem .9rem;font-size:.95rem;border-radius:8px;border:1px solid #ccc;background:#fff}
+button{background:#1d4ed8;color:#fff;border:none;cursor:pointer}
+.answer{background:#fff;border:1px solid #e5e5e5;border-radius:10px;padding:1rem 1.2rem;line-height:1.55}
+.src{background:#fff;border:1px solid #eee;border-radius:8px;padding:.7rem 1rem;margin:.6rem 0;font-size:.9rem}
+.src b{color:#1d4ed8} .meta{color:#777;font-size:.8rem}
+</style></head><body>
+<h1>Research Paper Q&amp;A</h1>
+<p class="sub">Ask a question about the indexed papers. Every answer cites the paper and page it came from.</p>
+<form id="f"><input id="q" placeholder="e.g. How does LoRA reduce the number of trainable parameters?" required>
+<select id="mode"><option value="hybrid_rerank">hybrid + re-rank</option><option value="hybrid">hybrid</option><option value="dense">dense</option><option value="bm25">BM25</option></select>
+<button>Ask</button></form>
+<div id="out"></div>
+<script>
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.getElementById('f').onsubmit = async e => {
+  e.preventDefault();
+  const out = document.getElementById('out'); out.textContent = 'Searching…';
+  const r = await fetch('/ask', {method:'POST', headers:{'content-type':'application/json'},
+    body: JSON.stringify({question: document.getElementById('q').value, mode: document.getElementById('mode').value, k: 5})});
+  const d = await r.json();
+  if (!r.ok) { out.textContent = d.detail || 'Error'; return; }
+  out.innerHTML = `<div class="answer">${esc(d.answer).replace(/\[(\d+)\]/g,'<b>[$1]</b>')}
+    <div class="meta">generator: ${d.generator} · retrieval ${d.timing_ms.retrieval} ms · generation ${d.timing_ms.generation} ms</div></div>` +
+    d.sources.map((s,i) => `<div class="src"><b>[${i+1}]</b> ${esc(s.title)} — p. ${s.page} <span class="meta">(score ${s.score})</span><br>${esc(s.text.slice(0,320))}…</div>`).join('');
+};
+</script></body></html>

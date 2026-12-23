@@ -1,0 +1,2300 @@
+{
+  "n_questions": 49,
+  "n_chunks": 949,
+  "retrieval": {
+    "bm25": {
+      "recall@1": 0.571,
+      "recall@3": 0.673,
+      "recall@5": 0.776,
+      "recall@10": 0.857,
+      "mrr@10": 0.652,
+      "median_latency_ms": 1.0,
+      "missed_at_5": [
+        "q03",
+        "q06",
+        "q07",
+        "q09",
+        "q16",
+        "q18",
+        "q21",
+        "q36",
+        "q37",
+        "q42",
+        "q48"
+      ]
+    },
+    "dense": {
+      "recall@1": 0.408,
+      "recall@3": 0.694,
+      "recall@5": 0.714,
+      "recall@10": 0.796,
+      "mrr@10": 0.56,
+      "median_latency_ms": 12.7,
+      "missed_at_5": [
+        "q06",
+        "q13",
+        "q14",
+        "q16",
+        "q18",
+        "q21",
+        "q31",
+        "q36",
+        "q38",
+        "q39",
+        "q42",
+        "q44",
+        "q48",
+        "q49"
+      ]
+    },
+    "hybrid": {
+      "recall@1": 0.429,
+      "recall@3": 0.653,
+      "recall@5": 0.714,
+      "recall@10": 0.878,
+      "mrr@10": 0.565,
+      "median_latency_ms": 12.0,
+      "missed_at_5": [
+        "q03",
+        "q06",
+        "q14",
+        "q16",
+        "q18",
+        "q21",
+        "q36",
+        "q37",
+        "q39",
+        "q42",
+        "q44",
+        "q46",
+        "q48",
+        "q49"
+      ]
+    },
+    "hybrid_rerank": {
+      "recall@1": 0.469,
+      "recall@3": 0.776,
+      "recall@5": 0.837,
+      "recall@10": 0.939,
+      "mrr@10": 0.633,
+      "median_latency_ms": 909.8,
+      "missed_at_5": [
+        "q06",
+        "q14",
+        "q18",
+        "q21",
+        "q36",
+        "q37",
+        "q42",
+        "q48"
+      ]
+    }
+  },
+  "answers": {
+    "extractive_embedding": {
+      "answers_citing_a_gold_page": 0.592,
+      "citation_precision": 0.375,
+      "answers_with_citations": 1.0,
+      "examples": [
+        {
+          "id": "q01",
+          "question": "How many identical layers are in the Transformer encoder?",
+          "answer": "The Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1, respectively. 3.1 Encoder and Decoder Stacks Encoder: The encoder is composed of a stack of N = 6 identical layers. [1] (2017) is (L=6, H=1024, A=16) with 100M parameters for the encoder, and the largest Transformer we have found in the literature is (L=64, H=512, A=2) with 235M parameters [5]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "1706.03762",
+              "title": "Attention Is All You Need",
+              "page": 3,
+              "chunk_id": "1706.03762:p3:c0"
+            },
+            {
+              "n": 5,
+              "doc_id": "1810.04805",
+              "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+              "page": 8,
+              "chunk_id": "1810.04805:p8:c4"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "6 layers"
+        },
+        {
+          "id": "q02",
+          "question": "Why is the dot product scaled by one over the square root of d_k in attention?",
+          "answer": "Dot-product attention is identical to our algorithm, except for the scaling factor of 1\u221adk . [2] While for small values of dk the two mechanisms perform similarly, additive attention outperforms dot product attention without scaling for larger values of dk [3]. [2]",
+          "citations": [
+            {
+              "n": 2,
+              "doc_id": "1706.03762",
+              "title": "Attention Is All You Need",
+              "page": 4,
+              "chunk_id": "1706.03762:p4:c1"
+            },
+            {
+              "n": 3,
+              "doc_id": "1706.03762",
+              "title": "Attention Is All You Need",
+              "page": 4,
+              "chunk_id": "1706.03762:p4:c0"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "Large dot products push softmax into regions with tiny gradients"
+        },
+        {
+          "id": "q03",
+          "question": "How many attention heads does the base Transformer use?",
+          "answer": "Due to the reduced dimension of each head, the total computational cost is similar to that of single-head attention with full dimensionality. 3.2.3 Applications of Attention in our Model The Transformer uses multi-head attention in three different ways: \u2022 In \"encoder-decoder attention\" layers, the queries come from the previous decoder layer, and the memory keys and values come from the output of the encoder. [1] In the Transformer this is reduced to a constant number of operations, albeit at the cost of reduced effective resolution due to averaging attention-weighted positions, an effect we counteract with Multi-Head Attention as described in section 3.2. [5]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "1706.03762",
+              "title": "Attention Is All You Need",
+              "page": 5,
+              "chunk_id": "1706.03762:p5:c1"
+            },
+            {
+              "n": 5,
+              "doc_id": "1706.03762",
+              "title": "Attention Is All You Need",
+              "page": 2,
+              "chunk_id": "1706.03762:p2:c3"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "8 heads"
+        },
+        {
+          "id": "q04",
+          "question": "What BLEU score does the big Transformer get on WMT 2014 English-German?",
+          "answer": "Our model achieves 28.4 BLEU on the WMT 2014 Englishto-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU. [2] This hurts perplexity, as the model learns to be more unsure, but improves accuracy and BLEU score. 6 Results 6.1 Machine Translation On the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big) in Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4. [3]",
+          "citations": [
+            {
+              "n": 2,
+              "doc_id": "1706.03762",
+              "title": "Attention Is All You Need",
+              "page": 1,
+              "chunk_id": "1706.03762:p1:c1"
+            },
+            {
+              "n": 3,
+              "doc_id": "1706.03762",
+              "title": "Attention Is All You Need",
+              "page": 8,
+              "chunk_id": "1706.03762:p8:c1"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "28.4 BLEU"
+        },
+        {
+          "id": "q05",
+          "question": "What learning-rate warmup was used to train the Transformer?",
+          "answer": "We use the same hyperparameters for all datasets after tuning learning rate. rally, we replace them after every Transformer block with an input agnostic vector. [1] We varied the learning rate over the course of training, according to the formula: lrate = d\u22120.5 model \u00b7 min(step_num\u22120.5, step_num \u00b7 warmup_steps\u22121.5) (3) This corresponds to increasing the learning rate linearly for the first warmup_steps training steps, and decreasing it thereafter proportionally to the inverse square root of the step number. [5]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2106.09685",
+              "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "page": 21,
+              "chunk_id": "2106.09685:p21:c0"
+            },
+            {
+              "n": 5,
+              "doc_id": "1706.03762",
+              "title": "Attention Is All You Need",
+              "page": 7,
+              "chunk_id": "1706.03762:p7:c3"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "4000 warmup steps with Adam"
+        },
+        {
+          "id": "q06",
+          "question": "How does the Transformer encode word positions?",
+          "answer": "this procedure is that the Transformer encoder does not know which words it will be asked to predict or which have been replaced by random words, so it is forced to keep a distributional contextual representation of every input token. [2] The Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1, respectively. 3.1 Encoder and Decoder Stacks Encoder: The encoder is composed of a stack of N = 6 identical layers. [3]",
+          "citations": [
+            {
+              "n": 2,
+              "doc_id": "1810.04805",
+              "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+              "page": 12,
+              "chunk_id": "1810.04805:p12:c4"
+            },
+            {
+              "n": 3,
+              "doc_id": "1706.03762",
+              "title": "Attention Is All You Need",
+              "page": 3,
+              "chunk_id": "1706.03762:p3:c0"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "Fixed sinusoidal positional encodings"
+        },
+        {
+          "id": "q07",
+          "question": "What is BERT's second pre-training task besides masked language modelling?",
+          "answer": "(2018), which uses unidirectional language models for pre-training, BERT uses masked language models to enable pretrained deep bidirectional representations. [2] Instead, we pre-train BERT using two unsupervised tasks, described in this section. [3]",
+          "citations": [
+            {
+              "n": 2,
+              "doc_id": "1810.04805",
+              "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+              "page": 2,
+              "chunk_id": "1810.04805:p2:c0"
+            },
+            {
+              "n": 3,
+              "doc_id": "1810.04805",
+              "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+              "page": 4,
+              "chunk_id": "1810.04805:p4:c2"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "Next sentence prediction"
+        },
+        {
+          "id": "q08",
+          "question": "What fraction of tokens is masked when pre-training BERT?",
+          "answer": "C.2 Ablation for Different Masking Procedures In Section 3.1, we mention that BERT uses a mixed strategy for masking the target tokens when pre-training with the masked language model (MLM) objective. [1] fewer than a pre-de/f_ined number of tokens Nq, we pad it with BERT\u2019s special [mask] tokens up to length Nq (otherwise, we truncate it to the /f_irst Nq tokens). /T_his padded sequence of input tokens is then passed into BERT\u2019s deep transformer architecture, which computes a contextualized representation of each token. [3]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "1810.04805",
+              "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+              "page": 16,
+              "chunk_id": "1810.04805:p16:c1"
+            },
+            {
+              "n": 3,
+              "doc_id": "2004.12832",
+              "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
+              "page": 4,
+              "chunk_id": "2004.12832:p4:c4"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "15%"
+        },
+        {
+          "id": "q09",
+          "question": "How many parameters does BERT-Large have?",
+          "answer": "By contrast, BERTBASE contains 110M parameters and BERTLARGE contains 340M parameters. [1] G Parameters Our RAG models contain the trainable parameters for the BERT-base query and document encoder of DPR, with 110M parameters each (although we do not train the document encoder ourselves) and 406M trainable parameters from BART-large, 406M parameters, making a total of 626M trainable 18 [2]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "1810.04805",
+              "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+              "page": 8,
+              "chunk_id": "1810.04805:p8:c5"
+            },
+            {
+              "n": 2,
+              "doc_id": "2005.11401",
+              "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+              "page": 18,
+              "chunk_id": "2005.11401:p18:c5"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "340M"
+        },
+        {
+          "id": "q10",
+          "question": "Which text corpora was BERT pre-trained on?",
+          "answer": "The core argument of this work is that the bi-directionality and the two pretraining tasks presented in Section 3.1 account for the majority of the empirical improvements, but we do note that there are several other differences between how BERT and GPT were trained: \u2022 GPT is trained on the BooksCorpus (800M words); BERT is trained on the BooksCorpus (800M words) and Wikipedia (2,500M words). \u2022 GPT uses a sentence separator ([SEP]) and classifier token ([CLS]) which are only introduced at fine-tuning time; BERT learns [SEP], [CLS] and sentence A/B embeddings during pre-training. [1] To explain, the official BERT models were pre-trained on Wikipedia, which is the source of TREC CAR\u2019s training and test sets. [4]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "1810.04805",
+              "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+              "page": 14,
+              "chunk_id": "1810.04805:p14:c1"
+            },
+            {
+              "n": 4,
+              "doc_id": "2004.12832",
+              "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
+              "page": 6,
+              "chunk_id": "2004.12832:p6:c6"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "BooksCorpus and English Wikipedia"
+        },
+        {
+          "id": "q11",
+          "question": "When a token is chosen for masking, how often is it swapped for a random token instead of [MASK]?",
+          "answer": "If the i-th token is chosen, we replace the i-th token with (1) the [MASK] token 80% of the time (2) a random token 10% of the time (3) the unchanged i-th token 10% of the time. [1] In the table, MASK means that we replace the target token with the [MASK] symbol for MLM; SAME means that we keep the target token as is; RND means that we replace the target token with another random token. [3]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "1810.04805",
+              "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+              "page": 4,
+              "chunk_id": "1810.04805:p4:c4"
+            },
+            {
+              "n": 3,
+              "doc_id": "1810.04805",
+              "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+              "page": 16,
+              "chunk_id": "1810.04805:p16:c3"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "10% of the time"
+        },
+        {
+          "id": "q12",
+          "question": "How long would plain BERT take to find the most similar pair in 10,000 sentences?",
+          "answer": "most similar sentence pair in a collection of 10,000 sentences is reduced from 65 hours with BERT to the computation of 10,000 sentence embeddings (~5 seconds with SBERT) and computing cosinesimilarity (~0.01 seconds). [1] However, it requires that both sentences are fed into the network, which causes a massive computational overhead: Finding the most similar pair in a collection of 10,000 sentences requires about 50 million inference computations (~65 hours) with BERT. [2]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "1908.10084",
+              "title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+              "page": 2,
+              "chunk_id": "1908.10084:p2:c0"
+            },
+            {
+              "n": 2,
+              "doc_id": "1908.10084",
+              "title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+              "page": 1,
+              "chunk_id": "1908.10084:p1:c0"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "About 65 hours"
+        },
+        {
+          "id": "q13",
+          "question": "Which pooling strategy is SBERT's default?",
+          "answer": "We evaluated different pooling strategies (MEAN, MAX, and CLS). [4] For each possible configuration, we train SBERT with 10 different random seeds and average the performances. [4]",
+          "citations": [
+            {
+              "n": 4,
+              "doc_id": "1908.10084",
+              "title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+              "page": 7,
+              "chunk_id": "1908.10084:p7:c3"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "Mean pooling"
+        },
+        {
+          "id": "q14",
+          "question": "Which NLI datasets were used to train SBERT?",
+          "answer": "SBERT was fine-tuned on the STSb dataset, SBERT-NLI was pretrained on the NLI datasets, then fine-tuned on the STSb dataset. [2] In contrast, SBERT was pre-trained only on Wikipedia (via BERT) and on NLI data. [3]",
+          "citations": [
+            {
+              "n": 2,
+              "doc_id": "1908.10084",
+              "title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+              "page": 5,
+              "chunk_id": "1908.10084:p5:c0"
+            },
+            {
+              "n": 3,
+              "doc_id": "1908.10084",
+              "title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+              "page": 4,
+              "chunk_id": "1908.10084:p4:c4"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "SNLI and Multi-Genre NLI"
+        },
+        {
+          "id": "q15",
+          "question": "How does the triplet objective in Sentence-BERT work?",
+          "answer": "This enables BERT to be used for certain new tasks, which up-to-now were not applicable for BERT. [1] To overcome this shortcoming, we presented Sentence-BERT (SBERT). [2]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "1908.10084",
+              "title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+              "page": 1,
+              "chunk_id": "1908.10084:p1:c1"
+            },
+            {
+              "n": 2,
+              "doc_id": "1908.10084",
+              "title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+              "page": 8,
+              "chunk_id": "1908.10084:p8:c4"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "Anchor must be closer to the positive than the negative by a margin"
+        },
+        {
+          "id": "q16",
+          "question": "What encoders does DPR use for questions and passages?",
+          "answer": "At run-time, DPR applies a different encoder EQ(\u00b7) that maps the input question to a d-dimensional vector, and retrieves k passages of which vectors are the closest to the question vector. [2] Given a collection of M text passages, the goal of our dense passage retriever (DPR) is to index all the passages in a low-dimensional and continuous space, such that it can retrieve efficiently the top k passages relevant to the input question for the reader at run-time. [3]",
+          "citations": [
+            {
+              "n": 2,
+              "doc_id": "2004.04906",
+              "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+              "page": 3,
+              "chunk_id": "2004.04906:p3:c0"
+            },
+            {
+              "n": 3,
+              "doc_id": "2004.04906",
+              "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+              "page": 2,
+              "chunk_id": "2004.04906:p2:c5"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "Two independent BERT-base encoders"
+        },
+        {
+          "id": "q17",
+          "question": "What are in-batch negatives in dense passage retrieval training?",
+          "answer": "Effectively, in-batch negative training is an easy and memory-efficient way to reuse the negative examples already in the batch rather than creating new ones. [3] and use the method similar to in-batch negative training: all retrieved passages\u2019 vectors participate in the loss calculation for all questions in a batch. [4]",
+          "citations": [
+            {
+              "n": 3,
+              "doc_id": "2004.04906",
+              "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+              "page": 6,
+              "chunk_id": "2004.04906:p6:c1"
+            },
+            {
+              "n": 4,
+              "doc_id": "2004.04906",
+              "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+              "page": 12,
+              "chunk_id": "2004.04906:p12:c5"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "Other questions' positive passages in the same batch used as negatives"
+        },
+        {
+          "id": "q18",
+          "question": "How much better than BM25 is DPR at top-20 passage retrieval?",
+          "answer": "C Qualitative Analysis Although DPR performs better than BM25 in general, the retrieved passages of these two retrievers actually differ qualitatively. [1] DPR performs consistently better than BM25 on all datasets. [2]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2004.04906",
+              "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+              "page": 12,
+              "chunk_id": "2004.04906:p12:c2"
+            },
+            {
+              "n": 2,
+              "doc_id": "2004.04906",
+              "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+              "page": 5,
+              "chunk_id": "2004.04906:p5:c3"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "9-19% absolute"
+        },
+        {
+          "id": "q19",
+          "question": "How long does building the FAISS index over 21 million passages take?",
+          "answer": "Computing dense embeddings on 21-million passages is resource intensive, but can be easily parallelized, taking roughly 8.8 hours on 8 GPUs. [1] However, building the FAISS index on 21-million vectors on a single server takes 8.5 hours. [1]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2004.04906",
+              "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+              "page": 7,
+              "chunk_id": "2004.04906:p7:c1"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "8.8 hours"
+        },
+        {
+          "id": "q20",
+          "question": "How long are the passages Wikipedia is split into for DPR?",
+          "answer": "We then split each article into multiple, disjoint text blocks of 100 words as passages, serving as our basic retrieval units, following (Wang et al., 2019), which results in 21,015,324 passages in the end.5 Each passage is also prepended with the title of the Wikipedia article where the passage is from, along with an [SEP] token. 4.2 Question Answering Datasets We use the same five QA datasets and training/dev/testing splitting method as in previous work (Lee et al., 2019). [2] Given a collection of M text passages, the goal of our dense passage retriever (DPR) is to index all the passages in a low-dimensional and continuous space, such that it can retrieve efficiently the top k passages relevant to the input question for the reader at run-time. [3]",
+          "citations": [
+            {
+              "n": 2,
+              "doc_id": "2004.04906",
+              "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+              "page": 4,
+              "chunk_id": "2004.04906:p4:c1"
+            },
+            {
+              "n": 3,
+              "doc_id": "2004.04906",
+              "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+              "page": 2,
+              "chunk_id": "2004.04906:p2:c5"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "100-word passages"
+        },
+        {
+          "id": "q21",
+          "question": "How does ColBERT score a document against a query using its token embeddings?",
+          "answer": "Given a triple \u27e8q, d+, d\u2212\u27e9 with query q, positive document d+ and negative document d\u2212, ColBERT is used to produce a score for each document individually and is optimized via pairwise so/f_tmax cross-entropy loss over the computed scores of d+ and d\u2212. 3.4 Offline Indexing: Computing & Storing Document Embeddings By design, ColBERT isolates almost all of the computations between queries and documents, largely to enable pre-computing document representations offline. [2] While ColBERT\u2019s embedding dimension has limited impact on the efficiency of query encoding, this step is crucial for controlling the space footprint of documents, as we show in \u00a74.5. [5]",
+          "citations": [
+            {
+              "n": 2,
+              "doc_id": "2004.12832",
+              "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
+              "page": 5,
+              "chunk_id": "2004.12832:p5:c0"
+            },
+            {
+              "n": 5,
+              "doc_id": "2004.12832",
+              "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
+              "page": 4,
+              "chunk_id": "2004.12832:p4:c5"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "Sum over query tokens of the max similarity to any document token"
+        },
+        {
+          "id": "q22",
+          "question": "How much faster is ColBERT than BERT-based re-rankers?",
+          "answer": "While ColBERT\u2019s re-ranking latency is slightly higher than the non-BERT re-ranking models shown (i.e., by 10s of milliseconds), this difference is explained by the time it takes to gather, stack, and transfer the document embeddings to the GPU. [2] For instance, when used for reranking as in \u201cColBERT (re-rank)\u201d, it delivers over 170\u00d7 speedup (and requires 14,000\u00d7 fewer FLOPs) relative to existing BERT-based models, while being more effective than every non-BERT baseline (\u00a74.2 & 4.3). [5]",
+          "citations": [
+            {
+              "n": 2,
+              "doc_id": "2004.12832",
+              "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
+              "page": 7,
+              "chunk_id": "2004.12832:p7:c5"
+            },
+            {
+              "n": 5,
+              "doc_id": "2004.12832",
+              "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
+              "page": 2,
+              "chunk_id": "2004.12832:p2:c5"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "Over 170x faster"
+        },
+        {
+          "id": "q23",
+          "question": "What happens to ColBERT's quality without query augmentation?",
+          "answer": "Similarly, the /f_igure emphasizes the importance of our query augmentation mechanism: without query augmentation [C], ColBERT has a noticeably lower MRR@10. [1] each component of ColBERT (e.g., late interaction, query augmentation) contribute to its quality? [2]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2004.12832",
+              "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
+              "page": 9,
+              "chunk_id": "2004.12832:p9:c3"
+            },
+            {
+              "n": 2,
+              "doc_id": "2004.12832",
+              "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
+              "page": 6,
+              "chunk_id": "2004.12832:p6:c2"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "MRR@10 drops noticeably"
+        },
+        {
+          "id": "q24",
+          "question": "What library does ColBERT use for end-to-end vector-similarity search?",
+          "answer": "We extensively evaluate ColBERT using two recent passage search datasets. [4] Additionally, it enables ColBERT to leverage vector-similarity search indexes (e.g., [1, 15]) to retrieve the top-k results directly from a large document collection, substantially improving recall over models that only re-rank the output of term-based retrieval. [5]",
+          "citations": [
+            {
+              "n": 4,
+              "doc_id": "2004.12832",
+              "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
+              "page": 1,
+              "chunk_id": "2004.12832:p1:c1"
+            },
+            {
+              "n": 5,
+              "doc_id": "2004.12832",
+              "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
+              "page": 2,
+              "chunk_id": "2004.12832:p2:c5"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "faiss"
+        },
+        {
+          "id": "q25",
+          "question": "What is the difference between RAG-Sequence and RAG-Token?",
+          "answer": "shows that RAG-Sequence\u2019s generations are more diverse than RAG-Token\u2019s, and both are significantly more diverse than BART without needing any diversity-promoting decoding. [2] The RAG-Sequence model uses the same retrieved document to generate the complete sequence. [4]",
+          "citations": [
+            {
+              "n": 2,
+              "doc_id": "2005.11401",
+              "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+              "page": 7,
+              "chunk_id": "2005.11401:p7:c4"
+            },
+            {
+              "n": 4,
+              "doc_id": "2005.11401",
+              "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+              "page": 3,
+              "chunk_id": "2005.11401:p3:c1"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "Sequence uses one document for the whole answer; Token can use a different document per token"
+        },
+        {
+          "id": "q26",
+          "question": "Which model is used as the generator in RAG?",
+          "answer": "a query x and (ii) a generator p\u03b8(yi|x,z,y1:i\u22121) parametrized 1Code to run experiments with RAG has been open-sourced as part of the HuggingFace Transformers Library  and can be found at https://github.com/huggingface/transformers/blob/master/ examples/rag/. [1] The RAG-Sequence model uses the same retrieved document to generate the complete sequence. [2]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2005.11401",
+              "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+              "page": 2,
+              "chunk_id": "2005.11401:p2:c5"
+            },
+            {
+              "n": 2,
+              "doc_id": "2005.11401",
+              "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+              "page": 3,
+              "chunk_id": "2005.11401:p3:c1"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "BART-large (400M parameters)"
+        },
+        {
+          "id": "q27",
+          "question": "What is RAG's non-parametric memory?",
+          "answer": "Index hot-swapping An advantage of non-parametric memory models like RAG is that knowledge can be easily updated at test time. [2] We build RAG models where the parametric memory is a pre-trained seq2seq transformer, and the non-parametric memory is a dense vector index of Wikipedia, accessed with a pre-trained neural retriever. [4]",
+          "citations": [
+            {
+              "n": 2,
+              "doc_id": "2005.11401",
+              "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+              "page": 7,
+              "chunk_id": "2005.11401:p7:c5"
+            },
+            {
+              "n": 4,
+              "doc_id": "2005.11401",
+              "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+              "page": 2,
+              "chunk_id": "2005.11401:p2:c1"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "A dense vector index of Wikipedia"
+        },
+        {
+          "id": "q28",
+          "question": "Is the document encoder updated when fine-tuning RAG?",
+          "answer": "Updating the document encoder BERTd during training is costly as it requires the document index to be periodically updated as REALM does during pre-training . [1] We do not find this step necessary for strong performance, and keep the document encoder (and index) fixed, only fine-tuning the query encoder BERTq and the BART generator. 2.5 Decoding At test time, RAG-Sequence and RAG-Token require different ways to approximate arg maxyp(y|x). [1]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2005.11401",
+              "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+              "page": 4,
+              "chunk_id": "2005.11401:p4:c0"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "No, it is kept fixed"
+        },
+        {
+          "id": "q29",
+          "question": "How can RAG's world knowledge be updated without retraining?",
+          "answer": "Finally, we demonstrate that the non-parametric memory can be replaced to update the models\u2019 knowledge as the world changes.1 2 Methods We explore RAG models, which use the input sequence x to retrieve text documents z and use them as additional context when generating the target sequence y. [3] Our RAG models achieve state-of-the-art results on open Natural Questions , WebQuestions [3] and CuratedTrec [2] and strongly outperform recent approaches that use specialised pre-training objectives on TriviaQA . [4]",
+          "citations": [
+            {
+              "n": 2,
+              "doc_id": "2005.11401",
+              "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+              "page": 9,
+              "chunk_id": "2005.11401:p9:c4"
+            },
+            {
+              "n": 3,
+              "doc_id": "2005.11401",
+              "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+              "page": 2,
+              "chunk_id": "2005.11401:p2:c4"
+            },
+            {
+              "n": 4,
+              "doc_id": "2005.11401",
+              "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+              "page": 2,
+              "chunk_id": "2005.11401:p2:c3"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "By swapping the document index"
+        },
+        {
+          "id": "q30",
+          "question": "How does LoRA cut the number of trainable parameters?",
+          "answer": "Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. [1] The number of trainable parameters is determined by the rank r and the shape of the original weights: |\u0398| = 2 \u00d7 \u02c6LLoRA\u00d7dmodel\u00d7r, where \u02c6LLoRA is the number of weight matrices we apply LoRA to. 6 [2]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2106.09685",
+              "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "page": 1,
+              "chunk_id": "2106.09685:p1:c1"
+            },
+            {
+              "n": 2,
+              "doc_id": "2106.09685",
+              "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "page": 6,
+              "chunk_id": "2106.09685:p6:c5"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "Frozen weights plus trainable low-rank decomposition matrices"
+        },
+        {
+          "id": "q31",
+          "question": "By how much does LoRA reduce trainable parameters for GPT-3 175B?",
+          "answer": "Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. [1] Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU [5]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2106.09685",
+              "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "page": 1,
+              "chunk_id": "2106.09685:p1:c1"
+            },
+            {
+              "n": 5,
+              "doc_id": "2106.09685",
+              "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "page": 1,
+              "chunk_id": "2106.09685:p1:c0"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "10,000 times fewer parameters, 3 times less GPU memory"
+        },
+        {
+          "id": "q32",
+          "question": "Does LoRA add latency at inference time?",
+          "answer": "guarantees that we do not introduce any additional latency during inference compared to a fine-tuned model by construction. 4.2 APPLYING LORA TO TRANSFORMER In principle, we can apply LoRA to any subset of weight matrices in a neural network to reduce the number of trainable parameters. [1] Though it is possible to not merge the weights and dynamically choose the LoRA modules to use for samples in a batch for scenarios where latency is not critical. 5 EMPIRICAL EXPERIMENTS We evaluate the downstream task performance of LoRA on RoBERTa (Liu et al., 2019), DeBERTa (He et al., 2021), and GPT-2 (Radford et al., b), before scaling up to GPT-3 175B (Brown et al., 2020). [3]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2106.09685",
+              "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "page": 5,
+              "chunk_id": "2106.09685:p5:c0"
+            },
+            {
+              "n": 3,
+              "doc_id": "2106.09685",
+              "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "page": 5,
+              "chunk_id": "2106.09685:p5:c3"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "No"
+        },
+        {
+          "id": "q33",
+          "question": "How are LoRA's A and B matrices initialised?",
+          "answer": "This means that when applying LoRA to all weight matrices and training all biases2, we roughly recover the expressiveness of full fine-tuning by setting the LoRA rank r to the rank of the pre-trained weight matrices. [3] LoRA adds trainable pairs of rank decomposition matrices in parallel to existing weight matrices. [5]",
+          "citations": [
+            {
+              "n": 3,
+              "doc_id": "2106.09685",
+              "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "page": 4,
+              "chunk_id": "2106.09685:p4:c3"
+            },
+            {
+              "n": 5,
+              "doc_id": "2106.09685",
+              "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "page": 6,
+              "chunk_id": "2106.09685:p6:c5"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "A random Gaussian, B zero"
+        },
+        {
+          "id": "q34",
+          "question": "Which attention weights does LoRA adapt in the main GPT-3 experiments?",
+          "answer": "The result is presented in Table 5. # of Trainable Parameters = 18M Weight Type Wq Wk Wv Wo Wq,Wk Wq,Wv Wq,Wk,Wv,Wo Rank r 8 8 8 8 4 4 2 WikiSQL (\u00b10.5%) 70.4 70.0 73.0 73.2 71.4 73.7 73.7 MultiNLI (\u00b10.1%) 91.0 90.8 91.0 91.3 91.3 91.3 91.7 Table 5: Validation accuracy on WikiSQL and MultiNLI after applying LoRA to different types of attention weights in GPT-3, given the same number of trainable parameters. [3] Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. [4]",
+          "citations": [
+            {
+              "n": 3,
+              "doc_id": "2106.09685",
+              "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "page": 10,
+              "chunk_id": "2106.09685:p10:c1"
+            },
+            {
+              "n": 4,
+              "doc_id": "2106.09685",
+              "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "page": 1,
+              "chunk_id": "2106.09685:p1:c1"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "Wq and Wv"
+        },
+        {
+          "id": "q35",
+          "question": "Does a very small LoRA rank such as r = 1 work?",
+          "answer": "Using GPT-3 175B as an example, we show that a very low rank (i.e., r in Figure 1 can be one or two) suffices even when the full rank (i.e., d) is as high as 12,288, making LoRA both storage- and compute-efficient. [2] This suggests that even a rank of four captures enough information in \u2206W such that it is preferable to adapt more weight matrices than adapting a single type of weights with a larger rank. 7.2 WHAT IS THE OPTIMAL RANK r FOR LORA? [5]",
+          "citations": [
+            {
+              "n": 2,
+              "doc_id": "2106.09685",
+              "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "page": 2,
+              "chunk_id": "2106.09685:p2:c1"
+            },
+            {
+              "n": 5,
+              "doc_id": "2106.09685",
+              "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "page": 10,
+              "chunk_id": "2106.09685:p10:c2"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "Yes, a very small rank is competitive"
+        },
+        {
+          "id": "q36",
+          "question": "What does ReAct prompt the language model to generate?",
+          "answer": "ReAct prompts LLMs to generate both verbal reasoning traces and actions pertaining to a task in an interleaved manner, which allows the model to perform dynamic reasoning to create, maintain, and adjust high-level plans for acting (reason to act), while also interact with the external environments (e.g. [1] Since decision making and reasoning capabilities are integrated into a large language model, ReAct enjoys several unique features: A) Intuitive and easy to design: Designing ReAct prompts is straightforward as human annotators just type down their thoughts in language on top of their actions taken. [3]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2210.03629",
+              "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+              "page": 2,
+              "chunk_id": "2210.03629:p2:c4"
+            },
+            {
+              "n": 3,
+              "doc_id": "2210.03629",
+              "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+              "page": 4,
+              "chunk_id": "2210.03629:p4:c0"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "Interleaved reasoning traces and actions"
+        },
+        {
+          "id": "q37",
+          "question": "What actions can the ReAct agent take in its Wikipedia environment?",
+          "answer": "The idea of ReAct is simple: we augment the agent\u2019s action space to \u02c6A = A\u222aL, where L is the space of language. [2] The idea of ReAct is simple: we augment the agent\u2019s action [5]",
+          "citations": [
+            {
+              "n": 2,
+              "doc_id": "2210.03629",
+              "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+              "page": 3,
+              "chunk_id": "2210.03629:p3:c4"
+            },
+            {
+              "n": 5,
+              "doc_id": "2210.03629",
+              "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+              "page": 3,
+              "chunk_id": "2210.03629:p3:c3"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "search, lookup and finish"
+        },
+        {
+          "id": "q38",
+          "question": "How much does ReAct beat imitation and reinforcement learning on ALFWorld and WebShop?",
+          "answer": "Furthermore, on two interactive decision making benchmarks (ALFWorld and WebShop), ReAct outperforms imitation and reinforcement learning methods by an absolute success rate of 34% and 10% respectively, while being prompted with only one or two in-context examples. 1 INTRODUCTION A unique feature of human intelligence is the ability to seamlessly combine [3] On ALFWorld and WebShop, two or even one-shot ReAct prompting is able to outperform imitation or reinforcement learning methods trained with 103 \u223c 105 task instances, with an absolute improvement of 34% and 10% in success rates respectively. [4]",
+          "citations": [
+            {
+              "n": 3,
+              "doc_id": "2210.03629",
+              "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+              "page": 1,
+              "chunk_id": "2210.03629:p1:c1"
+            },
+            {
+              "n": 4,
+              "doc_id": "2210.03629",
+              "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+              "page": 3,
+              "chunk_id": "2210.03629:p3:c0"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "By 34% and 10% absolute success rate"
+        },
+        {
+          "id": "q39",
+          "question": "Which chain-of-thought problems does ReAct reduce?",
+          "answer": "B) While interleaving reasoning, action and observation steps improves ReAct\u2019s groundedness and trustworthiness, such a structural constraint also reduces its flexibility in formulating reasoning steps, leading to more reasoning error rate than CoT. we note that there is one frequent error pattern specific to ReAct, in which the model repetitively generates the previous thoughts and actions, and we categorize it as part of \u201creasoning error\u201d as the model fails to reason about what the proper next action to take and jump out of the loop4. [1] ReAct are reannotated with dense external feedback thoughts within these trajectories, that limit ReAct-IM to only think about (1) decomposing the current goal and (2) the current subgoal that needs to be completed. [5]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2210.03629",
+              "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+              "page": 6,
+              "chunk_id": "2210.03629:p6:c2"
+            },
+            {
+              "n": 5,
+              "doc_id": "2210.03629",
+              "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+              "page": 15,
+              "chunk_id": "2210.03629:p15:c3"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "Fact hallucination and error propagation"
+        },
+        {
+          "id": "q40",
+          "question": "How is ReAct combined with CoT self-consistency?",
+          "answer": "Combining Internal and External Knowledge As will be detail in Section 3.3, we observe that the problem solving process demonstrated by ReAct is more factual and grounded, whereas CoT is more accurate in formulating reasoning structure but can easily suffer from hallucinated facts or thoughts. [3] While two ReAct + CoT-SC methods are advantageous at one task each, they both significantly and consistently outperform CoT-SC across different number of samples, reaching CoT-SC performance with 21 samples using merely 3-5 samples. [4]",
+          "citations": [
+            {
+              "n": 3,
+              "doc_id": "2210.03629",
+              "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+              "page": 5,
+              "chunk_id": "2210.03629:p5:c2"
+            },
+            {
+              "n": 4,
+              "doc_id": "2210.03629",
+              "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+              "page": 6,
+              "chunk_id": "2210.03629:p6:c3"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "Switch between ReAct and CoT-SC using heuristics"
+        },
+        {
+          "id": "q41",
+          "question": "Which tools does Toolformer learn to call?",
+          "answer": "In contrast, Toolformer learns for itself to explicitly asks for the right information. [1] Finally, when deciding whether or not to make an API call, Toolformer currently does not take into account the tool-dependent, computational cost incurred from making an API call. 8 Conclusion We have introduced Toolformer, a language model that learns in a self-supervised way how to use different tools such as search engines, calculators, and translation systems via simple API calls. [3]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2302.04761",
+              "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+              "page": 10,
+              "chunk_id": "2302.04761:p10:c4"
+            },
+            {
+              "n": 3,
+              "doc_id": "2302.04761",
+              "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+              "page": 11,
+              "chunk_id": "2302.04761:p11:c2"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "Calculator, QA system, search engine, translation, calendar"
+        },
+        {
+          "id": "q42",
+          "question": "How does Toolformer filter the API calls it samples?",
+          "answer": "A.2 Prompts Below, we list the prompts used to sample API calls for each tool considered. [3] Finally, when deciding whether or not to make an API call, Toolformer currently does not take into account the tool-dependent, computational cost incurred from making an API call. 8 Conclusion We have introduced Toolformer, a language model that learns in a self-supervised way how to use different tools such as search engines, calculators, and translation systems via simple API calls. [4]",
+          "citations": [
+            {
+              "n": 3,
+              "doc_id": "2302.04761",
+              "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+              "page": 15,
+              "chunk_id": "2302.04761:p15:c4"
+            },
+            {
+              "n": 4,
+              "doc_id": "2302.04761",
+              "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+              "page": 11,
+              "chunk_id": "2302.04761:p11:c2"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "Keep calls whose results reduce the LM loss on later tokens"
+        },
+        {
+          "id": "q43",
+          "question": "Which pretrained model is Toolformer based on?",
+          "answer": "Once again, Toolformer clearly outperforms all other models based on GPT-J, this time mostly relying on the Wikipedia search API (99.3%) to find relevant information. [3] In contrast, the self-supervised nature of Toolformer enables it to learn how and when to use tools without requiring a specific prompt that shows task-specific examples of how a tool could be used. [5]",
+          "citations": [
+            {
+              "n": 3,
+              "doc_id": "2302.04761",
+              "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+              "page": 7,
+              "chunk_id": "2302.04761:p7:c0"
+            },
+            {
+              "n": 5,
+              "doc_id": "2302.04761",
+              "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+              "page": 10,
+              "chunk_id": "2302.04761:p10:c5"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "GPT-J (6.7B)"
+        },
+        {
+          "id": "q44",
+          "question": "How are API calls written into the text for Toolformer?",
+          "answer": "A.2 Prompts Below, we list the prompts used to sample API calls for each tool considered. [1] This allows seamless insertion of API calls into any given text, using special tokens to mark the start and end of each such call. [2]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2302.04761",
+              "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+              "page": 15,
+              "chunk_id": "2302.04761:p15:c5"
+            },
+            {
+              "n": 2,
+              "doc_id": "2302.04761",
+              "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+              "page": 2,
+              "chunk_id": "2302.04761:p2:c4"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "Between <API> and </API> special tokens"
+        },
+        {
+          "id": "q45",
+          "question": "What are reflection tokens in Self-RAG?",
+          "answer": "Reflection tokens are categorized into retrieval and critique tokens to indicate the need for retrieval and its generation quality respectively (Figure 1 right). [1] Below, we provide a detailed definition of reflection type and output tokens. [3]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2310.11511",
+              "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+              "page": 1,
+              "chunk_id": "2310.11511:p1:c3"
+            },
+            {
+              "n": 3,
+              "doc_id": "2310.11511",
+              "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+              "page": 17,
+              "chunk_id": "2310.11511:p17:c0"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "Special tokens the model generates to critique retrieval and its own output"
+        },
+        {
+          "id": "q46",
+          "question": "What does the ISREL reflection token judge?",
+          "answer": "We then ask our annotators whether the model-predicted reflection tokens about ISREL and ISSUP match their inspections (e.g., whether the fully supported output is supported by the cited evidence). [1] Below, we provide a detailed definition of reflection type and output tokens. [5]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2310.11511",
+              "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+              "page": 10,
+              "chunk_id": "2310.11511:p10:c4"
+            },
+            {
+              "n": 5,
+              "doc_id": "2310.11511",
+              "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+              "page": 17,
+              "chunk_id": "2310.11511:p17:c0"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "Whether a passage is relevant to the input"
+        },
+        {
+          "id": "q47",
+          "question": "What is the critic model used for in Self-RAG training?",
+          "answer": "Subsequently, we train the final generator model (M) using the conventional LM objective (Section 3.2.2) to enable M to generate reflection tokens by itself without relying on the critic at inference time. 3.2 SELF-RAG TRAINING Here, we describe the supervised data collection and training of two models, the critic C (Section 3.2.1) and the generator M (Section 3.2.2). 3.2.1 TRAINING THE CRITIC MODEL Data collection for critic model. [1] Other works use general control tokens to guide LM generation (Lu et al., 2022; Korbak et al., 2023), while SELF-RAG uses reflection tokens to decide the need for retrieval and to self-evaluate generation quality. [3]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2310.11511",
+              "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+              "page": 4,
+              "chunk_id": "2310.11511:p4:c4"
+            },
+            {
+              "n": 3,
+              "doc_id": "2310.11511",
+              "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+              "page": 3,
+              "chunk_id": "2310.11511:p3:c3"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "To label training data with reflection tokens offline"
+        },
+        {
+          "id": "q48",
+          "question": "Which base language models does Self-RAG fine-tune?",
+          "answer": "While we also train our model on diverse instruction-following datasets, SELF-RAG enables retrieval on demand and selection of the best possible model output via fine-grained self-reflection, making it widely applicable and more robust and controllable. [1] For language generation tasks, we find that RAG models generate more specific, diverse and factual language than a state-of-the-art parametric-only seq2seq baseline. 1 Introduction Pre-trained neural language models have been shown to [2]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2310.11511",
+              "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+              "page": 3,
+              "chunk_id": "2310.11511:p3:c1"
+            },
+            {
+              "n": 2,
+              "doc_id": "2005.11401",
+              "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+              "page": 1,
+              "chunk_id": "2005.11401:p1:c1"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "Llama2 7B and 13B"
+        },
+        {
+          "id": "q49",
+          "question": "How does Self-RAG decide when to retrieve?",
+          "answer": "SELF-RAG learns to retrieve, critique, and generate text passages to enhance overall generation quality, factuality, and verifiability. consistently retrieves a fixed number of documents for generation regardless of the retrieval necessity (e.g., the bottom figure example does not require factual knowledge) and never second visits the generation quality. [3] For instance, a passage may contain rich factual information, and thus SELF-RAG generates multiple segments based on the passage. \u2022 Relevant ( ISREL ): Retrieved knowledge may not be always relevant to the input. [5]",
+          "citations": [
+            {
+              "n": 3,
+              "doc_id": "2310.11511",
+              "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+              "page": 2,
+              "chunk_id": "2310.11511:p2:c2"
+            },
+            {
+              "n": 5,
+              "doc_id": "2310.11511",
+              "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+              "page": 17,
+              "chunk_id": "2310.11511:p17:c0"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "It predicts a Retrieve token"
+        }
+      ]
+    },
+    "extractive_cross_encoder": {
+      "answers_citing_a_gold_page": 0.633,
+      "citation_precision": 0.473,
+      "answers_with_citations": 1.0,
+      "examples": [
+        {
+          "id": "q01",
+          "question": "How many identical layers are in the Transformer encoder?",
+          "answer": "The Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1, respectively. 3.1 Encoder and Decoder Stacks Encoder: The encoder is composed of a stack of N = 6 identical layers. [1] Decoder: The decoder is also composed of a stack of N = 6 identical layers. [2]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "1706.03762",
+              "title": "Attention Is All You Need",
+              "page": 3,
+              "chunk_id": "1706.03762:p3:c0"
+            },
+            {
+              "n": 2,
+              "doc_id": "1706.03762",
+              "title": "Attention Is All You Need",
+              "page": 3,
+              "chunk_id": "1706.03762:p3:c1"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "6 layers"
+        },
+        {
+          "id": "q02",
+          "question": "Why is the dot product scaled by one over the square root of d_k in attention?",
+          "answer": "To counteract this effect, we scale the dot products by 1\u221adk . 3.2.2 Multi-Head Attention Instead of performing a single attention function with dmodel-dimensional keys, values and queries, we found it beneficial to linearly project the queries, keys and values h times with different, learned linear projections to dk, dk and dv dimensions, respectively. [1] While for small values of dk the two mechanisms perform similarly, additive attention outperforms dot product attention without scaling for larger values of dk [3]. [2]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "1706.03762",
+              "title": "Attention Is All You Need",
+              "page": 4,
+              "chunk_id": "1706.03762:p4:c2"
+            },
+            {
+              "n": 2,
+              "doc_id": "1706.03762",
+              "title": "Attention Is All You Need",
+              "page": 4,
+              "chunk_id": "1706.03762:p4:c1"
+            },
+            {
+              "n": 3,
+              "doc_id": "1706.03762",
+              "title": "Attention Is All You Need",
+              "page": 4,
+              "chunk_id": "1706.03762:p4:c0"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "Large dot products push softmax into regions with tiny gradients"
+        },
+        {
+          "id": "q03",
+          "question": "How many attention heads does the base Transformer use?",
+          "answer": "Due to the reduced dimension of each head, the total computational cost is similar to that of single-head attention with full dimensionality. 3.2.3 Applications of Attention in our Model The Transformer uses multi-head attention in three different ways: \u2022 In \"encoder-decoder attention\" layers, the queries come from the previous decoder layer, and the memory keys and values come from the output of the encoder. [1] (2017) as well as excellent guides such as \u201cThe Annotated Transformer.\u201d2 In this work, we denote the number of layers (i.e., Transformer blocks) as L, the hidden size as H, and the number of self-attention heads as A.3 We primarily report results on two model sizes: BERTBASE (L=12, H=768, A=12, Total Parameters=110M) and BERTLARGE (L=24, H=1024, A=16, Total Parameters=340M). [2]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "1706.03762",
+              "title": "Attention Is All You Need",
+              "page": 5,
+              "chunk_id": "1706.03762:p5:c1"
+            },
+            {
+              "n": 2,
+              "doc_id": "1810.04805",
+              "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+              "page": 3,
+              "chunk_id": "1810.04805:p3:c3"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "8 heads"
+        },
+        {
+          "id": "q04",
+          "question": "What BLEU score does the big Transformer get on WMT 2014 English-German?",
+          "answer": "On the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of 41.0, outperforming all of the previously published single models, at less than 1/4 the training cost of the previous state-of-the-art model. [1] This hurts perplexity, as the model learns to be more unsure, but improves accuracy and BLEU score. 6 Results 6.1 Machine Translation On the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big) in Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4. [3]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "1706.03762",
+              "title": "Attention Is All You Need",
+              "page": 8,
+              "chunk_id": "1706.03762:p8:c2"
+            },
+            {
+              "n": 3,
+              "doc_id": "1706.03762",
+              "title": "Attention Is All You Need",
+              "page": 8,
+              "chunk_id": "1706.03762:p8:c1"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "28.4 BLEU"
+        },
+        {
+          "id": "q05",
+          "question": "What learning-rate warmup was used to train the Transformer?",
+          "answer": "Hyperparameters Fine-Tune PreEmbed PreLayer BitFit AdapterH LoRA Optimizer AdamW Batch Size 128 # Epoch 2 Warmup Tokens 250,000 LR Schedule Linear Learning Rate 5.00E-06 5.00E-04 1.00E-04 1.6E-03 1.00E-04 2.00E-04 Table 12: The training hyperparameters used for different GPT-3 adaption methods. [1] All models are trained for 3 epochs with a batch size of 128, a peak learning rate of 2e-5 with 3% warmup steps, and linear decay afterward. [3]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2106.09685",
+              "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "page": 21,
+              "chunk_id": "2106.09685:p21:c0"
+            },
+            {
+              "n": 3,
+              "doc_id": "2310.11511",
+              "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+              "page": 19,
+              "chunk_id": "2310.11511:p19:c3"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "4000 warmup steps with Adam"
+        },
+        {
+          "id": "q06",
+          "question": "How does the Transformer encode word positions?",
+          "answer": "this procedure is that the Transformer encoder does not know which words it will be asked to predict or which have been replaced by random words, so it is forced to keep a distributional contextual representation of every input token. [2] The Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1, respectively. 3.1 Encoder and Decoder Stacks Encoder: The encoder is composed of a stack of N = 6 identical layers. [3]",
+          "citations": [
+            {
+              "n": 2,
+              "doc_id": "1810.04805",
+              "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+              "page": 12,
+              "chunk_id": "1810.04805:p12:c4"
+            },
+            {
+              "n": 3,
+              "doc_id": "1706.03762",
+              "title": "Attention Is All You Need",
+              "page": 3,
+              "chunk_id": "1706.03762:p3:c0"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "Fixed sinusoidal positional encodings"
+        },
+        {
+          "id": "q07",
+          "question": "What is BERT's second pre-training task besides masked language modelling?",
+          "answer": "BERT alleviates the previously mentioned unidirectionality constraint by using a \u201cmasked language model\u201d (MLM) pre-training objective, inspired by the Cloze task (Taylor, 1953). [1] (2018), which uses unidirectional language models for pre-training, BERT uses masked language models to enable pretrained deep bidirectional representations. [2]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "1810.04805",
+              "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+              "page": 1,
+              "chunk_id": "1810.04805:p1:c4"
+            },
+            {
+              "n": 2,
+              "doc_id": "1810.04805",
+              "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+              "page": 2,
+              "chunk_id": "1810.04805:p2:c0"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "Next sentence prediction"
+        },
+        {
+          "id": "q08",
+          "question": "What fraction of tokens is masked when pre-training BERT?",
+          "answer": "C.2 Ablation for Different Masking Procedures In Section 3.1, we mention that BERT uses a mixed strategy for masking the target tokens when pre-training with the masked language model (MLM) objective. [1] fewer than a pre-de/f_ined number of tokens Nq, we pad it with BERT\u2019s special [mask] tokens up to length Nq (otherwise, we truncate it to the /f_irst Nq tokens). /T_his padded sequence of input tokens is then passed into BERT\u2019s deep transformer architecture, which computes a contextualized representation of each token. [3]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "1810.04805",
+              "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+              "page": 16,
+              "chunk_id": "1810.04805:p16:c1"
+            },
+            {
+              "n": 3,
+              "doc_id": "2004.12832",
+              "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
+              "page": 4,
+              "chunk_id": "2004.12832:p4:c4"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "15%"
+        },
+        {
+          "id": "q09",
+          "question": "How many parameters does BERT-Large have?",
+          "answer": "By contrast, BERTBASE contains 110M parameters and BERTLARGE contains 340M parameters. [1] G Parameters Our RAG models contain the trainable parameters for the BERT-base query and document encoder of DPR, with 110M parameters each (although we do not train the document encoder ourselves) and 406M trainable parameters from BART-large, 406M parameters, making a total of 626M trainable 18 [2]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "1810.04805",
+              "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+              "page": 8,
+              "chunk_id": "1810.04805:p8:c5"
+            },
+            {
+              "n": 2,
+              "doc_id": "2005.11401",
+              "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+              "page": 18,
+              "chunk_id": "2005.11401:p18:c5"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "340M"
+        },
+        {
+          "id": "q10",
+          "question": "Which text corpora was BERT pre-trained on?",
+          "answer": "The most comparable existing pre-training method to BERT is OpenAI GPT, which trains a left-to-right Transformer LM on a large text corpus. [1] To explain, the official BERT models were pre-trained on Wikipedia, which is the source of TREC CAR\u2019s training and test sets. [4]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "1810.04805",
+              "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+              "page": 14,
+              "chunk_id": "1810.04805:p14:c1"
+            },
+            {
+              "n": 4,
+              "doc_id": "2004.12832",
+              "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
+              "page": 6,
+              "chunk_id": "2004.12832:p6:c6"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "BooksCorpus and English Wikipedia"
+        },
+        {
+          "id": "q11",
+          "question": "When a token is chosen for masking, how often is it swapped for a random token instead of [MASK]?",
+          "answer": "If the i-th token is chosen, we replace the i-th token with (1) the [MASK] token 80% of the time (2) a random token 10% of the time (3) the unchanged i-th token 10% of the time. [1] In the table, MASK means that we replace the target token with the [MASK] symbol for MLM; SAME means that we keep the target token as is; RND means that we replace the target token with another random token. [3]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "1810.04805",
+              "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+              "page": 4,
+              "chunk_id": "1810.04805:p4:c4"
+            },
+            {
+              "n": 3,
+              "doc_id": "1810.04805",
+              "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+              "page": 16,
+              "chunk_id": "1810.04805:p16:c3"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "10% of the time"
+        },
+        {
+          "id": "q12",
+          "question": "How long would plain BERT take to find the most similar pair in 10,000 sentences?",
+          "answer": "most similar sentence pair in a collection of 10,000 sentences is reduced from 65 hours with BERT to the computation of 10,000 sentence embeddings (~5 seconds with SBERT) and computing cosinesimilarity (~0.01 seconds). [1] However, it requires that both sentences are fed into the network, which causes a massive computational overhead: Finding the most similar pair in a collection of 10,000 sentences requires about 50 million inference computations (~65 hours) with BERT. [2]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "1908.10084",
+              "title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+              "page": 2,
+              "chunk_id": "1908.10084:p2:c0"
+            },
+            {
+              "n": 2,
+              "doc_id": "1908.10084",
+              "title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+              "page": 1,
+              "chunk_id": "1908.10084:p1:c0"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "About 65 hours"
+        },
+        {
+          "id": "q13",
+          "question": "Which pooling strategy is SBERT's default?",
+          "answer": "significantly the needed training time: SBERT can be tuned in less than 20 minutes, while yielding better results than comparable sentence embedding methods. 3 Model SBERT adds a pooling operation to the output of BERT / RoBERTa to derive a fixed sized sentence embedding. [1] Our default pooling strategy is MEAN. 4 Evaluation - Semantic Textual Similarity We evaluate the performance of SBERT for common Semantic Textual Similarity (STS) tasks. [2]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "1908.10084",
+              "title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+              "page": 3,
+              "chunk_id": "1908.10084:p3:c1"
+            },
+            {
+              "n": 2,
+              "doc_id": "1908.10084",
+              "title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+              "page": 4,
+              "chunk_id": "1908.10084:p4:c1"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "Mean pooling"
+        },
+        {
+          "id": "q14",
+          "question": "Which NLI datasets were used to train SBERT?",
+          "answer": "SBERT was fine-tuned on the STSb dataset, SBERT-NLI was pretrained on the NLI datasets, then fine-tuned on the STSb dataset. [2] For the classification objective function, we train SBERTbase on the SNLI and the Multi-NLI dataset. [4]",
+          "citations": [
+            {
+              "n": 2,
+              "doc_id": "1908.10084",
+              "title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+              "page": 5,
+              "chunk_id": "1908.10084:p5:c0"
+            },
+            {
+              "n": 4,
+              "doc_id": "1908.10084",
+              "title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+              "page": 7,
+              "chunk_id": "1908.10084:p7:c3"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "SNLI and Multi-Genre NLI"
+        },
+        {
+          "id": "q15",
+          "question": "How does the triplet objective in Sentence-BERT work?",
+          "answer": "pretrained BERT network that use siamese and triplet network structures to derive semantically meaningful sentence embeddings that can be compared using cosine-similarity. [1] In this publication, we present Sentence-BERT (SBERT), a modification of the pretrained BERT network that use siamese and triplet network structures to derive semantically meaningful sentence embeddings that can be compared using cosine-similarity. [4]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "1908.10084",
+              "title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+              "page": 1,
+              "chunk_id": "1908.10084:p1:c1"
+            },
+            {
+              "n": 4,
+              "doc_id": "1908.10084",
+              "title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+              "page": 1,
+              "chunk_id": "1908.10084:p1:c0"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "Anchor must be closer to the positive than the negative by a margin"
+        },
+        {
+          "id": "q16",
+          "question": "What encoders does DPR use for questions and passages?",
+          "answer": "At run-time, DPR applies a different encoder EQ(\u00b7) that maps the input question to a d-dimensional vector, and retrieves k passages of which vectors are the closest to the question vector. [2] Note that M can be very large (e.g., 21 million passages in our experiments, described in Section 4.1) and k is usually small, such as 20\u2013100. 3.1 Overview Our dense passage retriever (DPR) uses a dense encoder EP (\u00b7) which maps any text passage to a ddimensional real-valued vectors and builds an index for all the M passages that we will use for retrieval. 3The ideal size and boundary of a text passage are functions of both the retriever and reader. [3]",
+          "citations": [
+            {
+              "n": 2,
+              "doc_id": "2004.04906",
+              "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+              "page": 3,
+              "chunk_id": "2004.04906:p3:c0"
+            },
+            {
+              "n": 3,
+              "doc_id": "2004.04906",
+              "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+              "page": 2,
+              "chunk_id": "2004.04906:p2:c5"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "Two independent BERT-base encoders"
+        },
+        {
+          "id": "q17",
+          "question": "What are in-batch negatives in dense passage retrieval training?",
+          "answer": "We find that using a similar configuration (7 gold negative passages), in-batch negative training improves the results substantially. [3] and use the method similar to in-batch negative training: all retrieved passages\u2019 vectors participate in the loss calculation for all questions in a batch. [4]",
+          "citations": [
+            {
+              "n": 3,
+              "doc_id": "2004.04906",
+              "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+              "page": 6,
+              "chunk_id": "2004.04906:p6:c1"
+            },
+            {
+              "n": 4,
+              "doc_id": "2004.04906",
+              "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+              "page": 12,
+              "chunk_id": "2004.04906:p12:c5"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "Other questions' positive passages in the same batch used as negatives"
+        },
+        {
+          "id": "q18",
+          "question": "How much better than BM25 is DPR at top-20 passage retrieval?",
+          "answer": "C Qualitative Analysis Although DPR performs better than BM25 in general, the retrieved passages of these two retrievers actually differ qualitatively. [1] 5.3 Qualitative Analysis Although DPR performs better than BM25 in general, passages retrieved by these two methods differ qualitatively. [3]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2004.04906",
+              "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+              "page": 12,
+              "chunk_id": "2004.04906:p12:c2"
+            },
+            {
+              "n": 3,
+              "doc_id": "2004.04906",
+              "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+              "page": 7,
+              "chunk_id": "2004.04906:p7:c0"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "9-19% absolute"
+        },
+        {
+          "id": "q19",
+          "question": "How long does building the FAISS index over 21 million passages take?",
+          "answer": "Computing dense embeddings on 21-million passages is resource intensive, but can be easily parallelized, taking roughly 8.8 hours on 8 GPUs. [1] However, building the FAISS index on 21-million vectors on a single server takes 8.5 hours. [1]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2004.04906",
+              "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+              "page": 7,
+              "chunk_id": "2004.04906:p7:c1"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "8.8 hours"
+        },
+        {
+          "id": "q20",
+          "question": "How long are the passages Wikipedia is split into for DPR?",
+          "answer": "While DPR processes up to 100 passages for each question, the reader is able to fit all of them into one batch on a single 32GB GPU, thus the latency remains almost identical to the single passage case (around 20ms). [1] The exact impact on throughput is harder to measure: ORQA uses 2-3x longer passages compared to DPR (288 word pieces compared to our 100 tokens) and the computational complexity is superlinear in passage length. [1]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2004.04906",
+              "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+              "page": 8,
+              "chunk_id": "2004.04906:p8:c4"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "100-word passages"
+        },
+        {
+          "id": "q21",
+          "question": "How does ColBERT score a document against a query using its token embeddings?",
+          "answer": "Given a triple \u27e8q, d+, d\u2212\u27e9 with query q, positive document d+ and negative document d\u2212, ColBERT is used to produce a score for each document individually and is optimized via pairwise so/f_tmax cross-entropy loss over the computed scores of d+ and d\u2212. 3.4 Offline Indexing: Computing & Storing Document Embeddings By design, ColBERT isolates almost all of the computations between queries and documents, largely to enable pre-computing document representations offline. [2] In \u00a74.4, we conduct an extensive ablation study that empirically veri/f_ies the advantage of our MaxSim-based late interaction against alternatives. 3.2 /Q_uery & Document Encoders Prior to late interaction, ColBERT encodes each query or document into a bag of embeddings, employing BERT-based encoders. [4]",
+          "citations": [
+            {
+              "n": 2,
+              "doc_id": "2004.12832",
+              "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
+              "page": 5,
+              "chunk_id": "2004.12832:p5:c0"
+            },
+            {
+              "n": 4,
+              "doc_id": "2004.12832",
+              "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
+              "page": 4,
+              "chunk_id": "2004.12832:p4:c3"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "Sum over query tokens of the max similarity to any document token"
+        },
+        {
+          "id": "q22",
+          "question": "How much faster is ColBERT than BERT-based re-rankers?",
+          "answer": "Our results show that ColBERT is more than 170\u00d7 faster and requires 14,000\u00d7 fewer FLOPs/query than existing BERT-based models, all while only minimally impacting quality and while outperforming every non-BERT baseline. [1] For instance, when used for reranking as in \u201cColBERT (re-rank)\u201d, it delivers over 170\u00d7 speedup (and requires 14,000\u00d7 fewer FLOPs) relative to existing BERT-based models, while being more effective than every non-BERT baseline (\u00a74.2 & 4.3). [5]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2004.12832",
+              "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
+              "page": 9,
+              "chunk_id": "2004.12832:p9:c6"
+            },
+            {
+              "n": 5,
+              "doc_id": "2004.12832",
+              "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
+              "page": 2,
+              "chunk_id": "2004.12832:p2:c5"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "Over 170x faster"
+        },
+        {
+          "id": "q23",
+          "question": "What happens to ColBERT's quality without query augmentation?",
+          "answer": "Similarly, the /f_igure emphasizes the importance of our query augmentation mechanism: without query augmentation [C], ColBERT has a noticeably lower MRR@10. [1] each component of ColBERT (e.g., late interaction, query augmentation) contribute to its quality? [2]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2004.12832",
+              "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
+              "page": 9,
+              "chunk_id": "2004.12832:p9:c3"
+            },
+            {
+              "n": 2,
+              "doc_id": "2004.12832",
+              "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
+              "page": 6,
+              "chunk_id": "2004.12832:p6:c2"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "MRR@10 drops noticeably"
+        },
+        {
+          "id": "q24",
+          "question": "What library does ColBERT use for end-to-end vector-similarity search?",
+          "answer": "As we describe in \u00a73.5 and 3.6, these representations are either simply loaded from disk for ranking or are subsequently indexed for vector-similarity search, respectively. 3.5 Top-k Re-ranking with ColBERT Recall that ColBERT can be used for re-ranking the output of another retrieval model, typically a term-based model, or directly for end-to-end retrieval from a document collection. [1] Beyond reducing the cost of re-ranking the documents retrieved by a traditional model, ColBERT\u2019s pruning-friendly interaction mechanism enables leveraging vector-similarity indexes for end-to-end retrieval directly from a large document collection. [4]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2004.12832",
+              "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
+              "page": 5,
+              "chunk_id": "2004.12832:p5:c3"
+            },
+            {
+              "n": 4,
+              "doc_id": "2004.12832",
+              "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
+              "page": 1,
+              "chunk_id": "2004.12832:p1:c1"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "faiss"
+        },
+        {
+          "id": "q25",
+          "question": "What is the difference between RAG-Sequence and RAG-Token?",
+          "answer": "In one approach, RAG-Sequence, the model uses the same document to predict each target token. [1] shows that RAG-Sequence\u2019s generations are more diverse than RAG-Token\u2019s, and both are significantly more diverse than BART without needing any diversity-promoting decoding. [2]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2005.11401",
+              "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+              "page": 3,
+              "chunk_id": "2005.11401:p3:c0"
+            },
+            {
+              "n": 2,
+              "doc_id": "2005.11401",
+              "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+              "page": 7,
+              "chunk_id": "2005.11401:p7:c4"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "Sequence uses one document for the whole answer; Token can use a different document per token"
+        },
+        {
+          "id": "q26",
+          "question": "Which model is used as the generator in RAG?",
+          "answer": "The RAG-Sequence model uses the same retrieved document to generate the complete sequence. [2] Concretely, the top K documents are retrieved using the retriever, and the generator produces the output sequence probability for each document, which are then marginalized, pRAG-Sequence(y|x) \u2248 \u2211 z\u2208top-k(p(\u00b7|x)) p\u03b7(z|x)p\u03b8(y|x,z) = \u2211 z\u2208top-k(p(\u00b7|x)) p\u03b7(z|x) N\u220f i p\u03b8(yi|x,z,y1:i\u22121) RAG-Token Model In the RAG-Token model we can draw a different latent document for each target token and marginalize accordingly. [2]",
+          "citations": [
+            {
+              "n": 2,
+              "doc_id": "2005.11401",
+              "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+              "page": 3,
+              "chunk_id": "2005.11401:p3:c1"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "BART-large (400M parameters)"
+        },
+        {
+          "id": "q27",
+          "question": "What is RAG's non-parametric memory?",
+          "answer": "We introduce RAG models where the parametric memory is a pre-trained seq2seq model and the non-parametric memory is a dense vector index of Wikipedia, accessed with a pre-trained neural retriever. [1] We build RAG models where the parametric memory is a pre-trained seq2seq transformer, and the non-parametric memory is a dense vector index of Wikipedia, accessed with a pre-trained neural retriever. [4]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2005.11401",
+              "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+              "page": 1,
+              "chunk_id": "2005.11401:p1:c1"
+            },
+            {
+              "n": 4,
+              "doc_id": "2005.11401",
+              "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+              "page": 2,
+              "chunk_id": "2005.11401:p2:c1"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "A dense vector index of Wikipedia"
+        },
+        {
+          "id": "q28",
+          "question": "Is the document encoder updated when fine-tuning RAG?",
+          "answer": "Updating the document encoder BERTd during training is costly as it requires the document index to be periodically updated as REALM does during pre-training . [1] We do not find this step necessary for strong performance, and keep the document encoder (and index) fixed, only fine-tuning the query encoder BERTq and the BART generator. 2.5 Decoding At test time, RAG-Sequence and RAG-Token require different ways to approximate arg maxyp(y|x). [1]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2005.11401",
+              "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+              "page": 4,
+              "chunk_id": "2005.11401:p4:c0"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "No, it is kept fixed"
+        },
+        {
+          "id": "q29",
+          "question": "How can RAG's world knowledge be updated without retraining?",
+          "answer": "Index hot-swapping An advantage of non-parametric memory models like RAG is that knowledge can be easily updated at test time. [1] Finally, we demonstrate that the non-parametric memory can be replaced to update the models\u2019 knowledge as the world changes.1 2 Methods We explore RAG models, which use the input sequence x to retrieve text documents z and use them as additional context when generating the target sequence y. [3]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2005.11401",
+              "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+              "page": 7,
+              "chunk_id": "2005.11401:p7:c5"
+            },
+            {
+              "n": 3,
+              "doc_id": "2005.11401",
+              "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+              "page": 2,
+              "chunk_id": "2005.11401:p2:c4"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "By swapping the document index"
+        },
+        {
+          "id": "q30",
+          "question": "How does LoRA cut the number of trainable parameters?",
+          "answer": "Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. [1] The number of trainable parameters is determined by the rank r and the shape of the original weights: |\u0398| = 2 \u00d7 \u02c6LLoRA\u00d7dmodel\u00d7r, where \u02c6LLoRA is the number of weight matrices we apply LoRA to. 6 [2]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2106.09685",
+              "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "page": 1,
+              "chunk_id": "2106.09685:p1:c1"
+            },
+            {
+              "n": 2,
+              "doc_id": "2106.09685",
+              "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "page": 6,
+              "chunk_id": "2106.09685:p6:c5"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "Frozen weights plus trainable low-rank decomposition matrices"
+        },
+        {
+          "id": "q31",
+          "question": "By how much does LoRA reduce trainable parameters for GPT-3 175B?",
+          "answer": "Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. [1] Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU [5]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2106.09685",
+              "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "page": 1,
+              "chunk_id": "2106.09685:p1:c1"
+            },
+            {
+              "n": 5,
+              "doc_id": "2106.09685",
+              "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "page": 1,
+              "chunk_id": "2106.09685:p1:c0"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "10,000 times fewer parameters, 3 times less GPU memory"
+        },
+        {
+          "id": "q32",
+          "question": "Does LoRA add latency at inference time?",
+          "answer": "guarantees that we do not introduce any additional latency during inference compared to a fine-tuned model by construction. 4.2 APPLYING LORA TO TRANSFORMER In principle, we can apply LoRA to any subset of weight matrices in a neural network to reduce the number of trainable parameters. [1] LoRA performs on-par or better than finetuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. [4]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2106.09685",
+              "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "page": 5,
+              "chunk_id": "2106.09685:p5:c0"
+            },
+            {
+              "n": 4,
+              "doc_id": "2106.09685",
+              "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "page": 1,
+              "chunk_id": "2106.09685:p1:c1"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "No"
+        },
+        {
+          "id": "q33",
+          "question": "How are LoRA's A and B matrices initialised?",
+          "answer": "(2019), we initialize the LoRA modules to our best MNLI checkpoint when adapting to MRPC, RTE, and STS-B, instead of the usual initialization; the pre-trained model stays frozen for all tasks. [1] We can freeze the shared model and efficiently switch tasks by replacing the matrices A and B in Figure 1, reducing the storage requirement and task-switching overhead significantly. \u2022 LoRA makes training more efficient and lowers the hardware barrier to entry by up to 3 times when using adaptive optimizers since we do not need to calculate [4]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2106.09685",
+              "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "page": 18,
+              "chunk_id": "2106.09685:p18:c3"
+            },
+            {
+              "n": 4,
+              "doc_id": "2106.09685",
+              "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "page": 2,
+              "chunk_id": "2106.09685:p2:c1"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "A random Gaussian, B zero"
+        },
+        {
+          "id": "q34",
+          "question": "Which attention weights does LoRA adapt in the main GPT-3 experiments?",
+          "answer": "We set a parameter budget of 18M (roughly 35MB if stored in FP16) on GPT-3 175B, which corresponds to r = 8 if we adapt one type of attention weights or r = 4 if we adapt two types, for all 96 layers. [3] The result is presented in Table 5. # of Trainable Parameters = 18M Weight Type Wq Wk Wv Wo Wq,Wk Wq,Wv Wq,Wk,Wv,Wo Rank r 8 8 8 8 4 4 2 WikiSQL (\u00b10.5%) 70.4 70.0 73.0 73.2 71.4 73.7 73.7 MultiNLI (\u00b10.1%) 91.0 90.8 91.0 91.3 91.3 91.3 91.7 Table 5: Validation accuracy on WikiSQL and MultiNLI after applying LoRA to different types of attention weights in GPT-3, given the same number of trainable parameters. [3]",
+          "citations": [
+            {
+              "n": 3,
+              "doc_id": "2106.09685",
+              "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "page": 10,
+              "chunk_id": "2106.09685:p10:c1"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "Wq and Wv"
+        },
+        {
+          "id": "q35",
+          "question": "Does a very small LoRA rank such as r = 1 work?",
+          "answer": "Consider the following thought experiment: if the downstream task were in a different language than the one used for pre-training, retraining the entire model (similar to LoRA with r = dmodel) could certainly outperform LoRA with a small r. 10 [1] Using GPT-3 175B as an example, we show that a very low rank (i.e., r in Figure 1 can be one or two) suffices even when the full rank (i.e., d) is as high as 12,288, making LoRA both storage- and compute-efficient. [2]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2106.09685",
+              "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "page": 10,
+              "chunk_id": "2106.09685:p10:c4"
+            },
+            {
+              "n": 2,
+              "doc_id": "2106.09685",
+              "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+              "page": 2,
+              "chunk_id": "2106.09685:p2:c1"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "Yes, a very small rank is competitive"
+        },
+        {
+          "id": "q36",
+          "question": "What does ReAct prompt the language model to generate?",
+          "answer": "ReAct prompts LLMs to generate both verbal reasoning traces and actions pertaining to a task in an interleaved manner, which allows the model to perform dynamic reasoning to create, maintain, and adjust high-level plans for acting (reason to act), while also interact with the external environments (e.g. [1] ETHICS STATEMENT ReAct prompts large language models to generate more human interpretable, diagnosable, and controllable task-solving trajectories than previous methods. [2]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2210.03629",
+              "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+              "page": 2,
+              "chunk_id": "2210.03629:p2:c4"
+            },
+            {
+              "n": 2,
+              "doc_id": "2210.03629",
+              "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+              "page": 10,
+              "chunk_id": "2210.03629:p10:c1"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "Interleaved reasoning traces and actions"
+        },
+        {
+          "id": "q37",
+          "question": "What actions can the ReAct agent take in its Wikipedia environment?",
+          "answer": "At time step t, an agent receives an observation ot \u2208O from the environment and takes an action at \u2208A following some policy \u03c0(at|ct), where ct = (o1,a1,\u00b7\u00b7\u00b7 ,ot\u22121,at\u22121,ot) is the context to the agent. [5] The idea of ReAct is simple: we augment the agent\u2019s action [5]",
+          "citations": [
+            {
+              "n": 5,
+              "doc_id": "2210.03629",
+              "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+              "page": 3,
+              "chunk_id": "2210.03629:p3:c3"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "search, lookup and finish"
+        },
+        {
+          "id": "q38",
+          "question": "How much does ReAct beat imitation and reinforcement learning on ALFWorld and WebShop?",
+          "answer": "Furthermore, on two interactive decision making benchmarks (ALFWorld and WebShop), ReAct outperforms imitation and reinforcement learning methods by an absolute success rate of 34% and 10% respectively, while being prompted with only one or two in-context examples. 1 INTRODUCTION A unique feature of human intelligence is the ability to seamlessly combine [3] On ALFWorld and WebShop, two or even one-shot ReAct prompting is able to outperform imitation or reinforcement learning methods trained with 103 \u223c 105 task instances, with an absolute improvement of 34% and 10% in success rates respectively. [4]",
+          "citations": [
+            {
+              "n": 3,
+              "doc_id": "2210.03629",
+              "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+              "page": 1,
+              "chunk_id": "2210.03629:p1:c1"
+            },
+            {
+              "n": 4,
+              "doc_id": "2210.03629",
+              "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+              "page": 3,
+              "chunk_id": "2210.03629:p3:c0"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "By 34% and 10% absolute success rate"
+        },
+        {
+          "id": "q39",
+          "question": "Which chain-of-thought problems does ReAct reduce?",
+          "answer": "Concretely, on question answering (HotpotQA) and fact verification (Fever), ReAct overcomes prevalent issues of hallucination and error propagation in chain-of-thought reasoning by interacting with a simple Wikipedia API, and generating human-like task-solving trajectories that are more interpretable than baselines without reasoning traces. [2] However, this \u201cchain-of-thought\u201d reasoning is a static black box, in that the model uses its own internal representations to generate thoughts and is not grounded in the external world, which limits its ability to reason reactively or update its knowledge. [3]",
+          "citations": [
+            {
+              "n": 2,
+              "doc_id": "2210.03629",
+              "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+              "page": 1,
+              "chunk_id": "2210.03629:p1:c1"
+            },
+            {
+              "n": 3,
+              "doc_id": "2210.03629",
+              "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+              "page": 2,
+              "chunk_id": "2210.03629:p2:c2"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "Fact hallucination and error propagation"
+        },
+        {
+          "id": "q40",
+          "question": "How is ReAct combined with CoT self-consistency?",
+          "answer": "We also build a self-consistency baseline (CoT-SC) (Wang et al., 2022a;b) by sampling 21 CoT trajectories with decoding temperature 0.7 during inference and adopting the majority answer, which is found to consistently boost performance over CoT. [2] Combining Internal and External Knowledge As will be detail in Section 3.3, we observe that the problem solving process demonstrated by ReAct is more factual and grounded, whereas CoT is more accurate in formulating reasoning structure but can easily suffer from hallucinated facts or thoughts. [3]",
+          "citations": [
+            {
+              "n": 2,
+              "doc_id": "2210.03629",
+              "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+              "page": 5,
+              "chunk_id": "2210.03629:p5:c1"
+            },
+            {
+              "n": 3,
+              "doc_id": "2210.03629",
+              "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+              "page": 5,
+              "chunk_id": "2210.03629:p5:c2"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "Switch between ReAct and CoT-SC using heuristics"
+        },
+        {
+          "id": "q41",
+          "question": "Which tools does Toolformer learn to call?",
+          "answer": "Finally, when deciding whether or not to make an API call, Toolformer currently does not take into account the tool-dependent, computational cost incurred from making an API call. 8 Conclusion We have introduced Toolformer, a language model that learns in a self-supervised way how to use different tools such as search engines, calculators, and translation systems via simple API calls. [3] Using API calls consistently improves Toolformer\u2019s performance for all languages, suggesting that it has learned to make use of the machine translation tool. [5]",
+          "citations": [
+            {
+              "n": 3,
+              "doc_id": "2302.04761",
+              "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+              "page": 11,
+              "chunk_id": "2302.04761:p11:c2"
+            },
+            {
+              "n": 5,
+              "doc_id": "2302.04761",
+              "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+              "page": 7,
+              "chunk_id": "2302.04761:p7:c2"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "Calculator, QA system, search engine, translation, calendar"
+        },
+        {
+          "id": "q42",
+          "question": "How does Toolformer filter the API calls it samples?",
+          "answer": "A API Details When sampling and filtering API calls, by default we use values of \u03c4s = 0.05 and \u03c4f = 1.0 \u2013 i.e., we only make API calls at positions where the probability of the <API> token is at least 5%, and we keep API calls if they reduce the loss by at least 1.0. [1] This is done by finetuning on a large number of sampled API calls that are filtered based on whether they reduce perplexity on future tokens. [2]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2302.04761",
+              "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+              "page": 15,
+              "chunk_id": "2302.04761:p15:c0"
+            },
+            {
+              "n": 2,
+              "doc_id": "2302.04761",
+              "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+              "page": 11,
+              "chunk_id": "2302.04761:p11:c3"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "Keep calls whose results reduce the LM loss on later tokens"
+        },
+        {
+          "id": "q43",
+          "question": "Which pretrained model is Toolformer based on?",
+          "answer": "We conduct experiments on a variety of different downstream tasks, demonstrating that after learning to use tools, Toolformer, which is based on a pretrained GPT-J model (Wang and Komatsuzaki, 2021) with 6.7B parameters, achieves much stronger zero-shot results, clearly outperforming a much larger GPT-3 model (Brown et al., 2020) and several other baselines on various tasks. 2 Approach Our aim is to equip a language model M with the ability to use different tools by means of API calls. [1] Once again, Toolformer clearly outperforms all other models based on GPT-J, this time mostly relying on the Wikipedia search API (99.3%) to find relevant information. [3]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2302.04761",
+              "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+              "page": 2,
+              "chunk_id": "2302.04761:p2:c3"
+            },
+            {
+              "n": 3,
+              "doc_id": "2302.04761",
+              "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+              "page": 7,
+              "chunk_id": "2302.04761:p7:c0"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "GPT-J (6.7B)"
+        },
+        {
+          "id": "q44",
+          "question": "How are API calls written into the text for Toolformer?",
+          "answer": "This allows seamless insertion of API calls into any given text, using special tokens to mark the start and end of each such call. [2] You can call the API by writing \"[Calculator(expression)]\" where \"expression\" is the expression to be computed. [3]",
+          "citations": [
+            {
+              "n": 2,
+              "doc_id": "2302.04761",
+              "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+              "page": 2,
+              "chunk_id": "2302.04761:p2:c4"
+            },
+            {
+              "n": 3,
+              "doc_id": "2302.04761",
+              "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+              "page": 16,
+              "chunk_id": "2302.04761:p16:c0"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "Between <API> and </API> special tokens"
+        },
+        {
+          "id": "q45",
+          "question": "What are reflection tokens in Self-RAG?",
+          "answer": "SELF-RAG further enables the tailoring of LM behaviors at test time by leveraging reflection tokens. [2] SELF-RAG further enables a customizable decoding algorithm to satisfy hard or soft constraints, which are defined by reflection token predictions. [4]",
+          "citations": [
+            {
+              "n": 2,
+              "doc_id": "2310.11511",
+              "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+              "page": 10,
+              "chunk_id": "2310.11511:p10:c5"
+            },
+            {
+              "n": 4,
+              "doc_id": "2310.11511",
+              "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+              "page": 2,
+              "chunk_id": "2310.11511:p2:c4"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "Special tokens the model generates to critique retrieval and its own output"
+        },
+        {
+          "id": "q46",
+          "question": "What does the ISREL reflection token judge?",
+          "answer": "We then ask our annotators whether the model-predicted reflection tokens about ISREL and ISSUP match their inspections (e.g., whether the fully supported output is supported by the cited evidence). [1] Human annotators also find ISREL and ISSUP reflection token predictions are mostly aligned with their assessments. [1]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2310.11511",
+              "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+              "page": 10,
+              "chunk_id": "2310.11511:p10:c4"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "Whether a passage is relevant to the input"
+        },
+        {
+          "id": "q47",
+          "question": "What is the critic model used for in Self-RAG training?",
+          "answer": "Using the critic model, we update the training corpus by inserting reflection tokens into task outputs offline. [1] Subsequently, we train the final generator model (M) using the conventional LM objective (Section 3.2.2) to enable M to generate reflection tokens by itself without relying on the critic at inference time. 3.2 SELF-RAG TRAINING Here, we describe the supervised data collection and training of two models, the critic C (Section 3.2.1) and the generator M (Section 3.2.2). 3.2.1 TRAINING THE CRITIC MODEL Data collection for critic model. [1]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2310.11511",
+              "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+              "page": 4,
+              "chunk_id": "2310.11511:p4:c4"
+            }
+          ],
+          "cites_gold_page": true,
+          "reference": "To label training data with reflection tokens offline"
+        },
+        {
+          "id": "q48",
+          "question": "Which base language models does Self-RAG fine-tune?",
+          "answer": "While we also train our model on diverse instruction-following datasets, SELF-RAG enables retrieval on demand and selection of the best possible model output via fine-grained self-reflection, making it widely applicable and more robust and controllable. [1] We explore a general-purpose fine-tuning recipe for retrieval-augmented generation (RAG) \u2014 models which combine pre-trained parametric and non-parametric memory for language generation. [2]",
+          "citations": [
+            {
+              "n": 1,
+              "doc_id": "2310.11511",
+              "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+              "page": 3,
+              "chunk_id": "2310.11511:p3:c1"
+            },
+            {
+              "n": 2,
+              "doc_id": "2005.11401",
+              "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+              "page": 1,
+              "chunk_id": "2005.11401:p1:c1"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "Llama2 7B and 13B"
+        },
+        {
+          "id": "q49",
+          "question": "How does Self-RAG decide when to retrieve?",
+          "answer": "SELF-RAG learns to retrieve, critique, and generate text passages to enhance overall generation quality, factuality, and verifiability. consistently retrieves a fixed number of documents for generation regardless of the retrieval necessity (e.g., the bottom figure example does not require factual knowledge) and never second visits the generation quality. [3] In particular, given an input prompt and preceding generations, SELF-RAG first determines if augmenting the continued generation with retrieved passages would be helpful. [4]",
+          "citations": [
+            {
+              "n": 3,
+              "doc_id": "2310.11511",
+              "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+              "page": 2,
+              "chunk_id": "2310.11511:p2:c2"
+            },
+            {
+              "n": 4,
+              "doc_id": "2310.11511",
+              "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+              "page": 1,
+              "chunk_id": "2310.11511:p1:c3"
+            }
+          ],
+          "cites_gold_page": false,
+          "reference": "It predicts a Retrieve token"
+        }
+      ]
+    }
+  }
+}
