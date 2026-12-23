@@ -11,6 +11,7 @@ BM25, dense embeddings, hybrid fusion and cross-encoder re-ranking, each scored 
 - Citation checking: every `[n]` in an answer must point to a source that was actually retrieved
 - 49 hand-labelled questions over 10 well-known NLP papers, with Recall@k and MRR for every retriever
 - Docker image with models and index baked in; tests run in CI without downloading any model
+- **[Live demo](https://aayansheikh1503.github.io/research-paper-qa/)** that runs the same pipeline in the browser (see below)
 
 ## Results
 
@@ -49,6 +50,43 @@ is the share of all citations that land on a gold page.
 
 LLM answers are supported (`LLM_API_KEY=... python scripts/evaluate.py --answers --llm`) but are not in
 this table: I haven't run them yet, so I'm not reporting a number for them.
+
+## Live demo (in the browser)
+
+**https://aayansheikh1503.github.io/research-paper-qa/**
+
+The demo is a static page on GitHub Pages, so there is no server to pay for or keep awake. The retrieval
+pipeline is ported to JavaScript (`docs/engine.js`) and the two models run in the browser with
+[Transformers.js](https://github.com/huggingface/transformers.js) (quantised ONNX versions of the same
+MiniLM embedder and ms-marco cross-encoder). The first visit downloads up to 75 MB (two 23 MB models plus
+the WebAssembly runtime); the browser caches them.
+
+- **Extractive only.** No LLM key can be kept secret on a static page, so the demo always answers with the
+  2 best sentences from the papers, quoted word for word and cited. The page says so above the search box.
+- **Different papers.** The page has to ship the passage text to the browser, so it uses 9 papers whose
+  arXiv licence allows sharing (CC BY / CC BY-SA), listed in `data/demo_papers.json`. Most of the 10
+  evaluation papers are under arXiv's default licence, which does not allow that.
+- **Checked against the Python version.** `data/demo_questions.jsonl` adds 12 labelled questions for the new
+  papers; with the 14 existing questions on the 3 shared papers that makes 26.
+
+| Same 26 questions, same 895 chunks | Recall@1 | Recall@5 | Recall@10 | MRR@10 | Answer cites a gold page |
+|---|---|---|---|---|---|
+| Python (PyTorch models) | 0.346 | 0.808 | 0.885 | 0.553 | 0.538 |
+| Browser engine (JS + quantised ONNX, run in Node) | 0.385 | 0.808 | 0.885 | 0.570 | 0.500 |
+
+The JS engine finds the right page as often as the Python one; the small differences come from the
+8-bit models. An answer takes about 1.3 s in Node and 7 to 10 s in headless Chromium on a 4-core cloud VM,
+because the browser runs the models on a single WebAssembly thread.
+
+Rebuild or re-check the demo:
+
+```bash
+python scripts/build_web_demo.py           # download the 9 PDFs, chunk -> docs/data/chunks.json
+cd web && npm ci
+node embed_corpus.mjs                      # MiniLM vectors -> docs/data/vectors.bin
+npm test                                   # engine unit tests (BM25 and RRF match the Python numbers)
+node evaluate.mjs                          # writes reports/web_demo_eval.json
+```
 
 ## How it works
 
@@ -137,8 +175,10 @@ paperqa/
   index.py       build / save / load, retriever selection
   answer.py      LLM and extractive generators, citation validation
   api.py         FastAPI app (+ static/index.html UI)
-scripts/         download papers, build index, evaluate
-data/            paper list and the labelled question set
+scripts/         download papers, build index, evaluate, build the web demo corpus
+data/            paper lists and the labelled question sets
+docs/            the GitHub Pages demo (index.html, app.js, engine.js, data/)
+web/             Node scripts to embed, test and evaluate the demo engine
 cli.py           command-line questions
 ```
 

@@ -4,3 +4,4 @@ __pycache__/
 papers/
 index/
 .pytest_cache/
+web/node_modules/

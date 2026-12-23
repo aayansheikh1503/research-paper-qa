@@ -1,0 +1,11 @@
+[
+  {"arxiv_id": "1908.10084", "title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks", "license": "CC BY-SA 4.0"},
+  {"arxiv_id": "2104.08663", "title": "BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models", "license": "CC BY-SA 4.0"},
+  {"arxiv_id": "2112.01488", "title": "ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction", "license": "CC BY 4.0"},
+  {"arxiv_id": "2210.03629", "title": "ReAct: Synergizing Reasoning and Acting in Language Models", "license": "CC BY 4.0"},
+  {"arxiv_id": "2212.03533", "title": "Text Embeddings by Weakly-Supervised Contrastive Pre-training", "license": "CC BY 4.0"},
+  {"arxiv_id": "2309.15217", "title": "Ragas: Automated Evaluation of Retrieval Augmented Generation", "license": "CC BY 4.0"},
+  {"arxiv_id": "2310.11511", "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection", "license": "CC BY 4.0"},
+  {"arxiv_id": "2312.06648", "title": "Dense X Retrieval: What Retrieval Granularity Should We Use?", "license": "CC BY 4.0"},
+  {"arxiv_id": "2401.18059", "title": "RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval", "license": "CC BY 4.0"}
+]

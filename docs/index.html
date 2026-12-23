@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Paper Q&amp;A: live demo</title>
+<meta name="description" content="Ask a question about 9 retrieval and RAG papers and get an answer quoted from the papers, with page citations. Runs in your browser.">
+<style>
+  :root { --ink:#1b1f24; --muted:#5b6470; --line:#d9dee4; --bg:#f7f8fa; --card:#fff; --accent:#1f5fbf; --warn-bg:#fff7e0; --warn-line:#e8c35a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 860px; margin: 0 auto; padding: 28px 18px 60px; }
+  h1 { font-size: 1.7rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  .notice { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 8px; padding: 12px 14px; margin-bottom: 18px; }
+  .notice strong { display:block; margin-bottom:2px; }
+  form { display:flex; gap:8px; }
+  input[type=text] { flex:1; padding: 11px 12px; font-size: 1rem; border:1px solid var(--line); border-radius: 8px; background:#fff; }
+  button { font: inherit; border-radius: 8px; cursor: pointer; }
+  #ask { padding: 0 18px; background: var(--accent); color: #fff; border: 0; }
+  #ask:disabled { opacity: .5; cursor: default; }
+  .examples { margin: 10px 0 0; display:flex; flex-wrap:wrap; gap:6px; }
+  .examples button { background:#fff; border:1px solid var(--line); padding:4px 10px; font-size:.88rem; color:var(--ink); }
+  #status { color: var(--muted); font-size: .9rem; margin: 12px 0; min-height: 1.4em; }
+  .card { background: var(--card); border:1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-top: 14px; }
+  .card h2 { font-size: 1rem; margin: 0 0 8px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  #answer p { margin: 0 0 10px; }
+  #answer q { quotes: "\201C" "\201D"; }
+  sup a { text-decoration:none; color: var(--accent); font-weight:600; }
+  ol.sources { padding-left: 1.3em; margin: 0; }
+  ol.sources li { margin-bottom: 12px; }
+  .src-head { font-weight: 600; }
+  .src-head a { color: var(--accent); }
+  .src-text { color: var(--muted); font-size: .92rem; }
+  mark { background: #fff0a8; }
+  details { margin-top: 14px; }
+  summary { cursor: pointer; font-weight: 600; }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  td, th { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  footer { margin-top: 26px; color: var(--muted); font-size: .88rem; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Research Paper Q&amp;A</h1>
+  <p class="sub">Ask a question about 9 papers on search and retrieval-augmented generation (RAG). You get an answer quoted from the papers, with the paper and page it came from.</p>
+
+  <div class="notice" role="note">
+    <strong>Answers are extractive. No AI writes them.</strong>
+    The answer is two sentences copied word for word from the papers. A re-ranking model picks them, and each one links to its source page. This demo does not call a large language model, so it cannot rephrase, summarise or combine facts. If the papers don't say it, the answer will be off.
+  </div>
+
+  <form id="form">
+    <input id="q" type="text" placeholder="e.g. What is a cross-encoder used for?" autocomplete="off" aria-label="Your question">
+    <button id="ask" type="submit" disabled>Ask</button>
+  </form>
+  <div class="examples" id="examples" aria-label="Example questions"></div>
+  <div id="status" aria-live="polite">Loading…</div>
+
+  <div id="results" hidden>
+    <section class="card"><h2>Answer</h2><div id="answer"></div></section>
+    <section class="card"><h2>Sources (top 5 passages)</h2><ol class="sources" id="sources"></ol></section>
+  </div>
+
+  <details>
+    <summary>How it works</summary>
+    <p>Everything runs in your browser. The first visit downloads two small models and the WebAssembly runtime (up to 75 MB). Later visits load them from the browser cache.</p>
+    <ol>
+      <li>The 9 papers were split into 895 passages of about 150 words. A passage never crosses a page, so every answer can cite one page.</li>
+      <li>Your question is matched two ways. <b>BM25</b> matches keywords. <b>MiniLM embeddings</b> match meaning. The two rankings are merged with reciprocal rank fusion.</li>
+      <li>A <b>cross-encoder</b> (ms-marco-MiniLM) reads the question together with each of the top 30 passages and re-orders them.</li>
+      <li>The same cross-encoder scores every sentence in the top 5 passages. The best 2 become the answer, each cited to its passage.</li>
+    </ol>
+    <p><b>Measured quality.</b> On 26 hand-labelled questions about these papers, the right page is in the top 5 passages for 81% of questions. The answer cites the right page for 50%. The full project, with an API, Docker and an evaluation on 10 more papers, is on <a href="https://github.com/aayansheikh1503/research-paper-qa">GitHub</a>.</p>
+  </details>
+
+  <details>
+    <summary>The 9 papers</summary>
+    <table id="papers"><thead><tr><th>Paper</th><th>arXiv</th><th>Licence</th></tr></thead><tbody></tbody></table>
+    <p>These papers were picked because their licences (CC BY or CC BY-SA) allow their text to be shared. Passages are shown unchanged, with credit to the authors.</p>
+  </details>
+
+  <footer>Built by Aayan Sheikh · <a href="https://github.com/aayansheikh1503/research-paper-qa">Source code</a></footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

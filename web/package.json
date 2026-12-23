@@ -1,0 +1,14 @@
+{
+  "name": "research-paper-qa-web-demo",
+  "private": true,
+  "type": "module",
+  "description": "Build, test and evaluate the in-browser demo in ../docs",
+  "scripts": {
+    "embed": "node embed_corpus.mjs",
+    "test": "node --test test_engine.mjs",
+    "eval": "node evaluate.mjs"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2"
+  }
+}

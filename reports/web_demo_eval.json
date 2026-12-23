@@ -1,0 +1,170 @@
+{
+  "n_questions": 26,
+  "n_chunks": 895,
+  "models": "Xenova/all-MiniLM-L6-v2 + Xenova/ms-marco-MiniLM-L-6-v2 (q8 ONNX)",
+  "recall@1": 0.385,
+  "recall@3": 0.769,
+  "recall@5": 0.808,
+  "recall@10": 0.885,
+  "mrr@10": 0.57,
+  "answers_citing_a_gold_page": 0.5,
+  "median_search_plus_answer_ms_node": 1331,
+  "examples": [
+    {
+      "id": "d01",
+      "question": "How many datasets are in the BEIR benchmark?",
+      "answer": "More implementation details can be found in Appendix B. 5.2 Evaluation Datasets BEIR Benchmark [53] is a collection of 19 information retrieval datasets, ranging across ad-hoc web search, question answering, fact verification and duplicate question retrieval, etc. [2] the BEIR benchmark, we choose 6 datasets with more stable results across different runs. [3]",
+      "cites_gold_page": false
+    },
+    {
+      "id": "d02",
+      "question": "Which retrieval system did BEIR find to be a robust zero-shot baseline?",
+      "answer": "Overall, BM25 remains a strong baseline for zero-shot text retrieval. [2] By open-sourcing BEIR, with a standardized data format and easy-to-adapt code examples for many different retrieval strategies, we take an important steps towards a unified benchmark to evaluate the zero-shot capabilities of retrieval systems. [5]",
+      "cites_gold_page": false
+    },
+    {
+      "id": "d03",
+      "question": "By how much does ColBERTv2 reduce the space footprint of late interaction models?",
+      "answer": "We evaluate ColBERTv2 across a wide range of benchmarks, establishing state-of-the-art quality within and outside the training domain while reducing the space footprint of late interaction models by 6–10×. 1 Introduction Neural information retrieval (IR) has quickly dominated the search landscape over the past 2–3 years, dramatically advancing not only passage and document search (Nogueira and Cho, 2019) but also many knowledge-intensive NLP tasks like opendomain question answering (Guu et al., 2020), multi-hop claim verification (Khattab et al., 2021a), and open-ended generation (Paranjape et al., 2022). [2] In §4, we introduce LoTTE, a new dataset for out-of-domain retrieval, exhibiting natural search queries over long-tail topics. 3 ColBERTv2 We now introduce ColBERTv2, which improves the quality of multi-vector retrieval models (§3.2) while reducing their space footprint (§3.3). 3.1 Modeling ColBERTv2 adopts the late interaction architecture of ColBERT, depicted in Figure 1. [5]",
+      "cites_gold_page": true
+    },
+    {
+      "id": "d04",
+      "question": "What two techniques does ColBERTv2 combine to improve quality and space footprint?",
+      "answer": "We propose ColBERTv2, a retriever that combines denoised supervision and residual compression, leveraging the token-level decomposition of late interaction to achieve high robustness with a reduced space footprint. 2. [2] In this work, we introduce ColBERTv2, a retriever that couples an aggressive residual compression mechanism with a denoised supervision strategy to simultaneously improve the quality and space footprint of late interaction. [5]",
+      "cites_gold_page": true
+    },
+    {
+      "id": "d05",
+      "question": "What is the name of the text pair dataset used to train E5?",
+      "answer": "For tasks other than zero-shot text classification and retrieval, we use the query embeddings by default. 5 Experiments 5.1 Pre-training and Fine-tuning Configurations Pre-training We pre-train on our proposed text pair dataset for three model sizes: E5small, E5base and E5large initialized from MiniLM [59], bert-base-uncased, and bert-large-uncased-whole-wordmasking respectively. [2] To achieve this goal, instead of relying on limited labeled data or low-quality synthetic text pairs, we contrastively train E5 embeddings from CCPairs, a curated web-scale text pair dataset containing 1E5: EmbEddings from bidirEctional Encoder rEpresentations Work in progress. arXiv:2212.03533v2 [cs.CL] 22 Feb 2024 [3]",
+      "cites_gold_page": true
+    },
+    {
+      "id": "d06",
+      "question": "Did E5 beat BM25 on BEIR in the zero-shot setting without labeled data?",
+      "answer": "On the BEIR zero-shot retrieval benchmark [53], E5 is the first model to outperform the strong BM25 baseline without using any labeled data. [1] To the best of our knowledge, this is the first reported result that an unsupervised model can beat BM25 on the BEIR benchmark. [2]",
+      "cites_gold_page": false
+    },
+    {
+      "id": "d07",
+      "question": "What does answer relevance measure in Ragas?",
+      "answer": "Our evaluation on WikiEval has shown that the predictions from Ragas are closely aligned with human predictions, especially for faithfulness and answer relevance. [1] Ragas 0.95 0.78 0.70 GPT Score 0.72 0.52 0.63 GPT Ranking 0.54 0.40 0.52 Table 1: Agreement with human annotators in pairwise comparisons of faithfulness, answer relevance and context relevance, using the WikEval dataset (accuracy). answering the question. [3]",
+      "cites_gold_page": false
+    },
+    {
+      "id": "d08",
+      "question": "What dataset was built to check whether Ragas metrics agree with human judgments?",
+      "answer": "Ragas 0.95 0.78 0.70 GPT Score 0.72 0.52 0.63 GPT Ranking 0.54 0.40 0.52 Table 1: Agreement with human annotators in pairwise comparisons of faithfulness, answer relevance and context relevance, using the WikEval dataset (accuracy). answering the question. [1] For the few pages without any back-links, we instead used ChatGPT to complete the given context. 5 Experiments Table 1 analyses the agreement between the metrics proposed in Section 3 and the human assessments from the proposed WikiEval dataset. [1]",
+      "cites_gold_page": false
+    },
+    {
+      "id": "d09",
+      "question": "How are propositions defined as a retrieval unit?",
+      "answer": "The use of proposition as a retrieval unit is inspired by a recent line of work (Min et al., 2023; Kamoi et al., 2023; Chen et al., 2023a,b), which finds success in representing and evaluating text semantics at the level of propositions. [3] We expect each proposition to describe exactly one atomic fact, and so our intuition is that propositions would suitably work as a retrieval unit for information-seeking questions. 3 FACTOIDWIKI: Proposition-Level Index and Retrieval for Wikipedia We empirically compare passages, sentences, and propositions as retrieval units on Wikipedia, a commonly-used retrieval source for knowledgeintensive NLP tasks (Petroni et al., 2021). [4]",
+      "cites_gold_page": false
+    },
+    {
+      "id": "d10",
+      "question": "Which clustering algorithm does RAPTOR use to group chunks?",
+      "answer": "Clustering Algorithm Clustering plays a key role in building the RAPTOR tree, organizing text segments into cohesive groups. [2] This study compares RAPTOR’s performance with a balanced tree-style encoding and summarization of contiguous chunks, in contrast to our standard clustering method. [4]",
+      "cites_gold_page": true
+    },
+    {
+      "id": "d11",
+      "question": "How much did RAPTOR with GPT-4 improve accuracy on QuALITY?",
+      "answer": "In the QuALITY dataset, as shown in Table 7, RAPTOR paired with GPT-4 sets a new stateof-the-art with an accuracy of 82.6%, surpassing the previous best result of 62.3%. [2] On question-answering tasks that involve complex, multi-step reasoning, we show state-of-the-art results; for example, by coupling RAPTOR retrieval with the use of GPT-4, we can improve the best performance on the QuALITY benchmark by 20% in absolute accuracy. 1 INTRODUCTION Large Language Models (LLMs) have emerged as transformative tools showing impressive performance on many tasks. [3]",
+      "cites_gold_page": true
+    },
+    {
+      "id": "d12",
+      "question": "What are the two strategies RAPTOR uses for querying its tree?",
+      "answer": "For querying within this tree, we introduce two distinct strategies: tree traversal and collapsed tree. [1] Querying In this section, we elaborate on the two querying mechanisms employed by RAPTOR: tree traversal and collapsed tree. [2]",
+      "cites_gold_page": true
+    },
+    {
+      "id": "q12",
+      "question": "How long would plain BERT take to find the most similar pair in 10,000 sentences?",
+      "answer": "most similar sentence pair in a collection of 10,000 sentences is reduced from 65 hours with BERT to the computation of 10,000 sentence embeddings (~5 seconds with SBERT) and computing cosinesimilarity (~0.01 seconds). [1] However, it requires that both sentences are fed into the network, which causes a massive computational overhead: Finding the most similar pair in a collection of 10,000 sentences requires about 50 million inference computations (~65 hours) with BERT. [2]",
+      "cites_gold_page": true
+    },
+    {
+      "id": "q13",
+      "question": "Which pooling strategy is SBERT's default?",
+      "answer": "significantly the needed training time: SBERT can be tuned in less than 20 minutes, while yielding better results than comparable sentence embedding methods. 3 Model SBERT adds a pooling operation to the output of BERT / RoBERTa to derive a fixed sized sentence embedding. [1] Our default pooling strategy is MEAN. 4 Evaluation - Semantic Textual Similarity We evaluate the performance of SBERT for common Semantic Textual Similarity (STS) tasks. [2]",
+      "cites_gold_page": true
+    },
+    {
+      "id": "q14",
+      "question": "Which NLI datasets were used to train SBERT?",
+      "answer": "SBERT was fine-tuned on the STSb dataset, SBERT-NLI was pretrained on the NLI datasets, then fine-tuned on the STSb dataset. [2] For the classification objective function, we train SBERTbase on the SNLI and the Multi-NLI dataset. [4]",
+      "cites_gold_page": false
+    },
+    {
+      "id": "q15",
+      "question": "How does the triplet objective in Sentence-BERT work?",
+      "answer": "pretrained BERT network that use siamese and triplet network structures to derive semantically meaningful sentence embeddings that can be compared using cosine-similarity. [1] In this publication, we present Sentence-BERT (SBERT), a modification of the pretrained BERT network that use siamese and triplet network structures to derive semantically meaningful sentence embeddings that can be compared using cosine-similarity. [5]",
+      "cites_gold_page": false
+    },
+    {
+      "id": "q36",
+      "question": "What does ReAct prompt the language model to generate?",
+      "answer": "ReAct prompts LLMs to generate both verbal reasoning traces and actions pertaining to a task in an interleaved manner, which allows the model to perform dynamic reasoning to create, maintain, and adjust high-level plans for acting (reason to act), while also interact with the external environments (e.g. [1] ETHICS STATEMENT ReAct prompts large language models to generate more human interpretable, diagnosable, and controllable task-solving trajectories than previous methods. [2]",
+      "cites_gold_page": false
+    },
+    {
+      "id": "q37",
+      "question": "What actions can the ReAct agent take in its Wikipedia environment?",
+      "answer": "At time step t, an agent receives an observation ot ∈O from the environment and takes an action at ∈A following some policy π(at|ct), where ct = (o1,a1,··· ,ot−1,at−1,ot) is the context to the agent. [4] The idea of ReAct is simple: we augment the agent’s action [4]",
+      "cites_gold_page": false
+    },
+    {
+      "id": "q38",
+      "question": "How much does ReAct beat imitation and reinforcement learning on ALFWorld and WebShop?",
+      "answer": "Furthermore, on two interactive decision making benchmarks (ALFWorld and WebShop), ReAct outperforms imitation and reinforcement learning methods by an absolute success rate of 34% and 10% respectively, while being prompted with only one or two in-context examples. 1 INTRODUCTION A unique feature of human intelligence is the ability to seamlessly combine [3] On ALFWorld and WebShop, two or even one-shot ReAct prompting is able to outperform imitation or reinforcement learning methods trained with 103 ∼ 105 task instances, with an absolute improvement of 34% and 10% in success rates respectively. [4]",
+      "cites_gold_page": true
+    },
+    {
+      "id": "q39",
+      "question": "Which chain-of-thought problems does ReAct reduce?",
+      "answer": "Concretely, on question answering (HotpotQA) and fact verification (Fever), ReAct overcomes prevalent issues of hallucination and error propagation in chain-of-thought reasoning by interacting with a simple Wikipedia API, and generating human-like task-solving trajectories that are more interpretable than baselines without reasoning traces. [2] However, this “chain-of-thought” reasoning is a static black box, in that the model uses its own internal representations to generate thoughts and is not grounded in the external world, which limits its ability to reason reactively or update its knowledge. [4]",
+      "cites_gold_page": true
+    },
+    {
+      "id": "q40",
+      "question": "How is ReAct combined with CoT self-consistency?",
+      "answer": "We also build a self-consistency baseline (CoT-SC) (Wang et al., 2022a;b) by sampling 21 CoT trajectories with decoding temperature 0.7 during inference and adopting the majority answer, which is found to consistently boost performance over CoT. [1] Combining Internal and External Knowledge As will be detail in Section 3.3, we observe that the problem solving process demonstrated by ReAct is more factual and grounded, whereas CoT is more accurate in formulating reasoning structure but can easily suffer from hallucinated facts or thoughts. [2]",
+      "cites_gold_page": true
+    },
+    {
+      "id": "q45",
+      "question": "What are reflection tokens in Self-RAG?",
+      "answer": "SELF-RAG further enables the tailoring of LM behaviors at test time by leveraging reflection tokens. [1] SELF-RAG further enables a customizable decoding algorithm to satisfy hard or soft constraints, which are defined by reflection token predictions. [4]",
+      "cites_gold_page": true
+    },
+    {
+      "id": "q46",
+      "question": "What does the ISREL reflection token judge?",
+      "answer": "We then ask our annotators whether the model-predicted reflection tokens about ISREL and ISSUP match their inspections (e.g., whether the fully supported output is supported by the cited evidence). [1] Human annotators also find ISREL and ISSUP reflection token predictions are mostly aligned with their assessments. [1]",
+      "cites_gold_page": false
+    },
+    {
+      "id": "q47",
+      "question": "What is the critic model used for in Self-RAG training?",
+      "answer": "Using the critic model, we update the training corpus by inserting reflection tokens into task outputs offline. [1] Subsequently, we train the final generator model (M) using the conventional LM objective (Section 3.2.2) to enable M to generate reflection tokens by itself without relying on the critic at inference time. 3.2 SELF-RAG TRAINING Here, we describe the supervised data collection and training of two models, the critic C (Section 3.2.1) and the generator M (Section 3.2.2). 3.2.1 TRAINING THE CRITIC MODEL Data collection for critic model. [1]",
+      "cites_gold_page": true
+    },
+    {
+      "id": "q48",
+      "question": "Which base language models does Self-RAG fine-tune?",
+      "answer": "While we also train our model on diverse instruction-following datasets, SELF-RAG enables retrieval on demand and selection of the best possible model output via fine-grained self-reflection, making it widely applicable and more robust and controllable. [1] This demonstrates the effectiveness of SELF-RAG’s capabilities of carefully selecting generations based fine-grained multiple criterion, instead of naively using all of the top passages from the retrieval model or solely depending on relevance scores. [4]",
+      "cites_gold_page": false
+    },
+    {
+      "id": "q49",
+      "question": "How does Self-RAG decide when to retrieve?",
+      "answer": "SELF-RAG learns to retrieve, critique, and generate text passages to enhance overall generation quality, factuality, and verifiability. consistently retrieves a fixed number of documents for generation regardless of the retrieval necessity (e.g., the bottom figure example does not require factual knowledge) and never second visits the generation quality. [3] In particular, given an input prompt and preceding generations, SELF-RAG first determines if augmenting the continued generation with retrieved passages would be helpful. [4]",
+      "cites_gold_page": false
+    }
+  ]
+}
