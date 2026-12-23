@@ -75,8 +75,10 @@ the WebAssembly runtime); the browser caches them.
 | Browser engine (JS + quantised ONNX, run in Node) | 0.385 | 0.808 | 0.885 | 0.570 | 0.500 |
 
 The JS engine finds the right page as often as the Python one; the small differences come from the
-8-bit models. An answer takes about 1.3 s in Node and 7 to 10 s in headless Chromium on a 4-core cloud VM,
-because the browser runs the models on a single WebAssembly thread.
+8-bit models. An answer takes about 1.2 s in Node and about 4 s in headless Chromium on a 4-core cloud VM.
+GitHub Pages can't set the cross-origin isolation headers that WebAssembly threads need, so the page
+adds them with a small service worker ([coi-serviceworker](https://github.com/gzuidhof/coi-serviceworker),
+MIT). Without it the models run on one thread and answers take about 2.5 times longer.
 
 Rebuild or re-check the demo:
 

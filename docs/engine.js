@@ -111,8 +111,8 @@ export class PaperQA {
 
   // Extractive answer: the 2 sentences from the top passages that the
   // cross-encoder scores highest, kept in reading order, each cited [n].
-  async ask(question, k = 5, nSentences = 2) {
-    const hits = await this.search(question, k);
+  async ask(question, k = 5, nSentences = 2, searchOptions = {}) {
+    const hits = await this.search(question, k, searchOptions);
     const sents = [];
     hits.forEach((h, i) => splitSentences(h.chunk.text).forEach(s => sents.push([i + 1, s])));
     if (!sents.length) return { answer: NOT_FOUND, sentences: [], sources: hits };

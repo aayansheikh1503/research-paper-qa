@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research Paper Q&amp;A: live demo</title>
+<!-- Adds the cross-origin isolation headers GitHub Pages lacks, so the models can use several CPU threads. -->
+<script src="coi-serviceworker.js"></script>
 <meta name="description" content="Ask a question about 9 retrieval and RAG papers and get an answer quoted from the papers, with page citations. Runs in your browser.">
 <style>
   :root { --ink:#1b1f24; --muted:#5b6470; --line:#d9dee4; --bg:#f7f8fa; --card:#fff; --accent:#1f5fbf; --warn-bg:#fff7e0; --warn-line:#e8c35a; }
